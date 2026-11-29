@@ -19,8 +19,9 @@
   var MJ = { m: 12, y: 104 };
   /* yearly saving vs 12 monthly payments, computed so it can never drift from the prices above */
   function mjPct() { return Math.round((1 - MJ.y / (MJ.m * 12)) * 100); }
-  var DATA = [{ p: 350 }, { p: 820 }, { p: 1850 }];
-  var WEB = [{ p: 450 }, { p: 950 }, { p: 2330 }];
+  /* p = current offer price; o = the old price shown struck-through in the showcase card */
+  var DATA = [{ p: 250, o: 300 }, { p: 710, o: 850 }, { p: 1700, o: 1880 }];
+  var WEB = [{ p: 350, o: 450 }, { p: 830, o: 950 }, { p: 2150, o: 2330 }];
 
   /* ---- text ---- */
   var TXT = {
@@ -244,6 +245,7 @@
   }
 
   function renderAll() {
+    try { d.dispatchEvent(new w.Event('guru-price-render')); } catch (e) { /* old browser */ }
     renderMJ(); renderPack('data', DATA, 'gp-data'); renderPack('web', WEB, 'gp-web');
     /* the buttons were rebuilt: point the open panel at the new one */
     if (isOpen && trigger) {
@@ -404,6 +406,17 @@
 
   w.addEventListener('scroll', function () { if (isOpen && !isMobile() && Date.now() - openedAt > 400) closePanel(false); }, { passive: true });
   w.addEventListener('resize', function () { if (isOpen) { var m = isMobile(); back.hidden = !m; d.documentElement.classList.toggle('gp-lock', m); place(); } });
+
+  /* ---- small read-only API for other modules (the showcase card) ---- */
+  w.GuruPrice = {
+    prices: { mj: MJ, data: DATA, web: WEB },
+    pct: mjPct,
+    cur: function () { return activeCur(); },
+    amt: function (eur) { return fmt(eur * rate(activeCur())); },
+    unit: function () { return unit(activeCur()); },
+    money: function (eur) { return money(eur, activeCur()); },
+    txt: function () { return T(); }
+  };
 
   /* ---- start ---- */
   var saved = load(KEY_CUR);
