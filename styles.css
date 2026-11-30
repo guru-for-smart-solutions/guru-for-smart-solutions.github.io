@@ -782,3 +782,13 @@ html[dir="rtl"] .fab.has-logo .fab-tip{transform:translateY(-50%) translateX(-8p
 .fab.has-logo:hover .fab-tip,.fab.has-logo:focus-visible .fab-tip{transform:translateY(-50%)}
 @media (max-width:700px){.fab.has-logo{width:58px;height:58px}.fab.has-logo .fab-ico img{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){.fab{animation:none;transform:none}.fab:hover,.fab:focus-visible{transform:none}.fab.has-logo::after{display:none}}
+
+/* ---------- product / service pages: back link + current nav item ---------- */
+.pg-crumb{padding-top:26px}
+.pg-back{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;color:var(--muted);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);transition:color .2s,border-color .2s}
+.pg-back:hover{color:var(--text);border-color:var(--gold)}
+.pg-back svg{transform:scaleX(-1)}
+html[dir="rtl"] .pg-back svg{transform:none}
+.nav a[aria-current="page"]{color:var(--gold-bright);position:relative}
+.nav a[aria-current="page"]::after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:2px;border-radius:2px;background:var(--gold-grad)}
+.hero + #showcase{padding-top:0}

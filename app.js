@@ -3,6 +3,7 @@
 
   var T = {
     ar: {
+      backHome:'الرئيسية', docTitle_josef:'Mr. Josef — موظف ذكي لجدولة ونشر منشوراتك | Guru', metaDesc_josef:'موظف ذكي يجدول منشوراتك وينشرها تلقائيًا على منصات التواصل في المواعيد التي تحددها. جرّبه مجانًا.', docTitle_aut:'الأتمتة — Guru for Smart Solutions', metaDesc_aut:'نحوّل شغلك المتكرر إلى مسارات تعمل وحدها، دون تدخّل منك.', docTitle_data:'تحليل البيانات — Guru for Smart Solutions', metaDesc_data:'لوحات عرض تفاعلية وتقارير واضحة وتفصيلية لبيانات البيزنيس الخاص بك، بنماذج حقيقية.', docTitle_web:'مواقع إلكترونية — Guru for Smart Solutions', metaDesc_web:'إنشاء موقع إلكتروني خاص بنشاطك على يد مهندسين متخصصين، مع دعم فني بعد الاستلام.', docTitle_acad:'الأكاديمية — Guru for Smart Solutions', metaDesc_acad:'فيديوهات تعليمية مجانية في مجالات ومواضيع مختلفة.',
       docTitle:'Guru for Smart Solutions — حلول ذكية وبيانات وتعليم', metaDesc:'أدوات ذكية، مشاريع تحليل بيانات ودورات تعليمية في مكان واحد من فريق Guru.',
       skip:'تخطَّ إلى المحتوى', brandSub:'For Smart Solutions',
       navTools:'الأدوات', navData:'تحليل البيانات', navAcademy:'الأكاديمية', navPricing:'الباقات', navReviews:'آراء العملاء',
@@ -89,6 +90,7 @@
 
     },
     en: {
+      backHome:'Home', docTitle_josef:'Mr. Josef — AI employee that schedules and posts for you | Guru', metaDesc_josef:'A smart assistant that schedules your posts and publishes them automatically on social media, at the times you choose. Try it free.', docTitle_aut:'Automation — Guru for Smart Solutions', metaDesc_aut:'We turn your repetitive work into flows that run on their own, with no effort from you.', docTitle_data:'Data Analytics — Guru for Smart Solutions', metaDesc_data:'Interactive dashboards and clear, detailed reports for your business data, with real samples.', docTitle_web:'Websites — Guru for Smart Solutions', metaDesc_web:'A website for your business built by specialist engineers, with technical support after delivery.', docTitle_acad:'Academy — Guru for Smart Solutions', metaDesc_acad:'Free educational videos across different fields and topics.',
       docTitle:'Guru for Smart Solutions — Smart tools, data & learning', metaDesc:'Smart tools, data analytics projects and educational courses in one place, from the Guru team.',
       skip:'Skip to content', brandSub:'For Smart Solutions',
       navTools:'Tools', navData:'Data Analytics', navAcademy:'Academy', navPricing:'Pricing', navReviews:'Reviews',
@@ -175,6 +177,7 @@
 
     },
     es: {
+      backHome:'Inicio', docTitle_josef:'Mr. Josef — empleado de IA que programa y publica por ti | Guru', metaDesc_josef:'Un asistente inteligente que programa tus publicaciones y las publica automáticamente en tus redes, en los horarios que elijas. Pruébalo gratis.', docTitle_aut:'Automatización — Guru for Smart Solutions', metaDesc_aut:'Convertimos tu trabajo repetitivo en flujos que funcionan solos, sin que tengas que intervenir.', docTitle_data:'Análisis de datos — Guru for Smart Solutions', metaDesc_data:'Paneles interactivos e informes claros y detallados para los datos de tu negocio, con ejemplos reales.', docTitle_web:'Sitios web — Guru for Smart Solutions', metaDesc_web:'Un sitio web para tu actividad creado por ingenieros especialistas, con soporte técnico tras la entrega.', docTitle_acad:'Academia — Guru for Smart Solutions', metaDesc_acad:'Videos educativos gratuitos en distintos campos y temas.',
       docTitle:'Guru for Smart Solutions — Herramientas, datos y formación', metaDesc:'Herramientas inteligentes, proyectos de análisis de datos y cursos educativos en un solo lugar, del equipo de Guru.',
       skip:'Saltar al contenido', brandSub:'For Smart Solutions',
       navTools:'Herramientas', navData:'Análisis de datos', navAcademy:'Academia', navPricing:'Planes', navReviews:'Opiniones',
@@ -291,9 +294,10 @@
     var cur = document.getElementById('lang-cur');
     if (cur) cur.textContent = {ar:'العربية', en:'English', es:'Español'}[lang];
     document.querySelectorAll('[data-app-link]').forEach(function(el){ el.setAttribute('href', el.getAttribute('data-app-link') + '/' + lang); });
-    document.title = dict.docTitle;
+    var pg = root.getAttribute('data-page');
+    document.title = (pg && dict['docTitle_' + pg]) || dict.docTitle;
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', dict.metaDesc);
+    if (md) md.setAttribute('content', (pg && dict['metaDesc_' + pg]) || dict.metaDesc);
     GuruLang.persist(lang);
     document.dispatchEvent(new Event('guru-lang-applied'));
   }
