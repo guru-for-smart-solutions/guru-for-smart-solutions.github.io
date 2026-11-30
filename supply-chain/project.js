@@ -43,9 +43,23 @@
       soon:'Próximamente', repFile:'Informe del proyecto (PDF)', repDl:'Descargar informe', repOpen:'Abrir el informe en una pestaña nueva',
       ctaH2:'¿Tienes datos que necesitan un análisis similar?', ctaP2:'Cuéntanos sobre tus datos y te sugeriremos el mejor enfoque.',
       ctaWa:'WhatsApp', ctaMail:'Escríbenos'
+    },
+    de: {
+      noteT:'Hinweis:', noteB:'Die Identit\u00e4t der Unternehmen in diesem Projekt wurde zum Schutz der Privatsph\u00e4re anonymisiert, und es wird mit Genehmigung ver\u00f6ffentlicht.',
+      goDash:'Dashboard erkunden', goRep:'Bericht lesen', repPrint:'Drucken / als PDF speichern',
+      skip:'Zum Inhalt springen', navTools:'Tools', navData:'Datenanalyse', navAcademy:'Akademie', navPricing:'Preise', navReviews:'Bewertungen',
+      ctaContact:'Kontakt', back:'Alle Datenanalyse-Projekte',
+      pTitle:'Erholung nach Lieferkettenst\u00f6rungen',
+      pLead:'Eine Analyse von 100.000 St\u00f6rungsf\u00e4llen in Lieferketten: Umsatzverlust in US-Dollar und Erholung in Tagen. Ein interaktives Dashboard mit Management-Zusammenfassung und Analysten-Arbeitsbereich.',
+      f1:'analysierte St\u00f6rungsf\u00e4lle', f2:'Ansichten: Management-Zusammenfassung und Analysten-Arbeitsbereich', f3:'Sprachen: \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u00b7 English \u00b7 Espa\u00f1ol',
+      dashH:'Interaktives Dashboard', full:'Im Vollbild \u00f6ffnen',
+      repH:'Projektbericht', repEmpty:'Der Bericht wird gerade vorbereitet', repEmptyP:'Er steht hier zum Lesen und Herunterladen bereit, sobald er freigegeben ist.',
+      soon:'Demn\u00e4chst', repFile:'Projektbericht (PDF)', repDl:'Bericht herunterladen', repOpen:'Bericht in neuem Tab \u00f6ffnen',
+      ctaH2:'Haben Sie Daten, die eine \u00e4hnliche Analyse brauchen?', ctaP2:'Erz\u00e4hlen Sie uns von Ihren Daten, und wir schlagen den besten Ansatz vor.',
+      ctaWa:'WhatsApp', ctaMail:'E-Mail schreiben'
     }
   };
-  var NAMES = {ar:'العربية', en:'English', es:'Español'};
+  var NAMES = {ar:'العربية', en:'English', es:'Español', de:'Deutsch'};
 
   var root = document.documentElement;
   function get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
@@ -87,7 +101,7 @@
   /* embedded frames (dashboard + report): sync, auto height, in-page navigation */
   var frames = [document.getElementById('dash'), document.getElementById('rep')];
   function sync(){
-    frames.forEach(function(f){ try { f.contentWindow.postMessage({type:'guru-sync', lang: root.lang, theme: root.getAttribute('data-theme')}, '*'); } catch(e){} });
+    frames.forEach(function(f){ try { f.contentWindow.postMessage({type:'guru-sync', lang: (root.lang === 'de' ? 'en' : root.lang), theme: root.getAttribute('data-theme')}, '*'); } catch(e){} });
   }
   function headerOffset(){ var s = document.querySelector('.subnav'); return 68 + (s ? s.offsetHeight : 0) + 12; }
   window.addEventListener('message', function(e){
@@ -117,7 +131,8 @@
   GuruLang.onExternalChange(function(l){ if (l !== root.lang) setLang(l); });
 
   /* load the embedded pages already in the visitor's language and theme (no flash) */
-  function frameSrc(base){ return base + '?lang=' + root.lang + '&theme=' + root.getAttribute('data-theme'); }
+  function frameLang(){ return root.lang === 'de' ? 'en' : root.lang; }
+  function frameSrc(base){ return base + '?lang=' + frameLang() + '&theme=' + root.getAttribute('data-theme'); }
   document.getElementById('dash').src = frameSrc('dashboard.html');
   document.getElementById('rep').src = frameSrc('report.html');
   document.getElementById('yr').textContent = new Date().getFullYear();
