@@ -24,7 +24,10 @@
           foot: 'Payment methods', more: 'and more', list: 'Payment methods' },
     es: { eyebrow: 'Métodos de pago', h: 'Paga desde cualquier lugar del mundo', p: 'Aceptamos pagos desde todos los países mediante métodos de pago globales, seguros y de confianza.',
           wallets: 'Monederos digitales', k: { bank: 'Tarjeta bancaria', online: 'Cuenta en línea', mobile: 'Pago móvil', crypto: 'Moneda digital', wallets: 'Pago en línea' }, s1: 'Pago cifrado mediante pasarelas autorizadas', s2: 'Nunca guardamos los datos de tu tarjeta', note: 'Al pagar verás el método más adecuado para tu país.',
-          foot: 'Métodos de pago', more: 'y más', list: 'Métodos de pago' }
+          foot: 'Métodos de pago', more: 'y más', list: 'Métodos de pago' },
+    de: { eyebrow: 'Zahlungsmethoden', h: 'Bezahlen Sie von überall auf der Welt', p: 'Wir akzeptieren Zahlungen aus allen Ländern über sichere, weltweit bewährte Zahlungsmethoden.',
+          wallets: 'Digitale Wallets', k: { bank: 'Bankkarte', online: 'Online-Konto', mobile: 'Mobiles Bezahlen', crypto: 'Digitale Währung', wallets: 'Online-Zahlung' }, s1: 'Verschlüsselte Zahlung über zugelassene Gateways', s2: 'Wir speichern niemals Ihre Kartendaten', note: 'Beim Bezahlen sehen Sie die für Ihr Land passende Methode.',
+          foot: 'Zahlungsmethoden', more: 'und mehr', list: 'Zahlungsmethoden' }
   };
 
   var A = 'viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';

@@ -3,11 +3,12 @@
 (function (w, d) {
   'use strict';
   var root = d.documentElement;
-  var NAMES = { ar: '\u0627\u0644\u0639\u0631\u0628\u064a\u0629', en: 'English', es: 'Espa\u00f1ol' };
+  var NAMES = { ar: '\u0627\u0644\u0639\u0631\u0628\u064a\u0629', en: 'English', es: 'Espa\u00f1ol', de: 'Deutsch' };
   var TITLES = {
     ar: '\u0627\u0644\u0633\u064a\u0627\u0633\u0627\u062a \u0648\u0627\u0644\u0634\u0631\u0648\u0637 | Guru for Smart Solutions',
     en: 'Policies and Terms | Guru for Smart Solutions',
-    es: 'Pol\u00edticas y condiciones | Guru for Smart Solutions'
+    es: 'Pol\u00edticas y condiciones | Guru for Smart Solutions',
+    de: 'Richtlinien und Bedingungen | Guru for Smart Solutions'
   };
   var langBtn = d.getElementById('lang-btn'), langMenu = d.getElementById('lang-menu');
 

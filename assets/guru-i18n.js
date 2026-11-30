@@ -4,13 +4,13 @@
    the visitor between pages, into the embedded dashboard/report, and into pages opened on their own. */
 (function (w) {
   'use strict';
-  var SUPPORTED = ['ar', 'en', 'es'];
+  var SUPPORTED = ['ar', 'en', 'es', 'de'];
   var KEY = 'guru-lang';
 
   function isSupported(v) { return SUPPORTED.indexOf(v) !== -1; }
   function readStore() { try { var v = w.localStorage.getItem(KEY); return isSupported(v) ? v : null; } catch (e) { return null; } }
   function writeStore(v) { try { w.localStorage.setItem(KEY, v); } catch (e) { /* storage unavailable */ } }
-  function fromQuery() { var m = /[?&]lang=(ar|en|es)(?:&|#|$)/.exec(w.location.search); return m ? m[1] : null; }
+  function fromQuery() { var m = /[?&]lang=(ar|en|es|de)(?:&|#|$)/.exec(w.location.search); return m ? m[1] : null; }
   function fromBrowser() {
     var list = (w.navigator.languages && w.navigator.languages.length) ? w.navigator.languages : [w.navigator.language || ''];
     for (var i = 0; i < list.length; i++) {
@@ -34,7 +34,8 @@
       var hash = hashAt === -1 ? '' : href.slice(hashAt);
       if (!/\.html?(\?|$)/i.test(path)) continue;
       path = path.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '');
-      a.setAttribute('href', path + (path.indexOf('?') === -1 ? '?' : '&') + 'lang=' + lang + hash);
+      var l2 = (lang === 'de' && /(^|\/)(dashboard|report)\.html/i.test(path)) ? 'en' : lang;
+      a.setAttribute('href', path + (path.indexOf('?') === -1 ? '?' : '&') + 'lang=' + l2 + hash);
     }
   }
 

@@ -7,7 +7,7 @@
   var host = d.getElementById('rev-slider'), empty = d.querySelector('#reviews .reviews-empty');
   if (!host || !list.length) return;
   var root = d.documentElement;
-  var T = { ar: { prev: '\u0627\u0644\u0633\u0627\u0628\u0642', next: '\u0627\u0644\u062a\u0627\u0644\u064a', go: '\u0627\u0644\u0631\u0623\u064a \u0631\u0642\u0645 ' }, en: { prev: 'Previous', next: 'Next', go: 'Review ' }, es: { prev: 'Anterior', next: 'Siguiente', go: 'Opini\u00f3n ' } };
+  var T = { ar: { prev: '\u0627\u0644\u0633\u0627\u0628\u0642', next: '\u0627\u0644\u062a\u0627\u0644\u064a', go: '\u0627\u0644\u0631\u0623\u064a \u0631\u0642\u0645 ' }, en: { prev: 'Previous', next: 'Next', go: 'Review ' }, es: { prev: 'Anterior', next: 'Siguiente', go: 'Opini\u00f3n ' }, de: { prev: 'Zur\u00fcck', next: 'Weiter', go: 'Bewertung ' } };
   function lang() { return T[root.lang] ? root.lang : 'ar'; }
   function pick(o) { return (o && (o[lang()] || o.ar || o.en)) || ''; }
 

@@ -111,6 +111,35 @@
           { n: 'Sitio avanzado', d: 'Un sitio m\u00e1s grande con una experiencia distintiva para el visitante, con reservas, pagos o secciones creadas para tu negocio.', eg: 'Una cl\u00ednica que recibe reservas de citas, un centro de formaci\u00f3n que presenta cursos y cobra, o una tienda que muestra sus productos de forma atractiva.', f: ['Hasta 10 p\u00e1ginas', 'Reservas, pagos o secciones a medida para tu negocio', 'Animaciones e interacciones premium', '3 idiomas', 'Bases de SEO y tu propio dominio'] }
         ]
       }
+    },
+    de: {
+      cur: 'W\u00e4hrung \u00e4ndern', pol: 'R\u00fcckerstattung', from: 'Ab', eg: 'Zum Beispiel', perM: '/ Monat', perY: '/ Jahr', base: 'Grundpreis', cta: 'Dieses Paket anfragen',
+      mjM: 'Monatlich', mjY: 'J\u00e4hrlich', mjSave: '{p} % sparen', mjEq: 'entspricht {x} pro Monat', mjAria: 'Abrechnungszeitraum',
+      pTitle: 'W\u00e4hrung w\u00e4hlen', pSearch: 'W\u00e4hrung oder Code suchen', pTop: 'Am h\u00e4ufigsten', pAll: 'Alle W\u00e4hrungen', pNone: 'Keine passende W\u00e4hrung',
+      pLoad: 'Wechselkurse werden geladen\u2026', pErr: 'Die Wechselkurse konnten gerade nicht geladen werden.', pRetry: 'Erneut versuchen', pClose: 'Schlie\u00dfen', pUpd: 'Kurse zuletzt aktualisiert: {d}',
+      note: 'Die Grundpreise gelten in EUR. Andere W\u00e4hrungen werden als Orientierung mit tagesaktuellen Wechselkursen angezeigt und k\u00f6nnen bei der Zahlung leicht vom Endbetrag abweichen.',
+      src: 'Quelle der Wechselkurse:',
+      wa: 'Hallo, ich m\u00f6chte mich zum Paket {n} ({p} EUR) der Leistung {s} erkundigen.',
+      data: {
+        eyebrow: 'Preise', h: 'Preise f\u00fcr Datenanalyse',
+        p: 'W\u00e4hlen Sie die Projektgr\u00f6\u00dfe, die zu Ihnen passt. Die Preise sind fest und klar, und jedes Paket enth\u00e4lt \u00c4nderungen und Support.', s: 'Datenanalyse',
+        perks: ['100 % kostenlose \u00c4nderungen', 'Lebenslanger Support nach der \u00dcbergabe'],
+        fine: '\u00c4nderungen und Support gelten im vereinbarten Projektumfang, ohne neue Datenquellen oder neue Dashboards hinzuzuf\u00fcgen.',
+        pk: [
+          { n: 'Starter', d: 'F\u00fcr alle mit einer Datendatei (etwa einer Verkaufstabelle), die sie in einem klaren Dashboard statt in verstreuten Zahlen sehen m\u00f6chten.', eg: 'Die Inhaberin eines Ladens oder einer Praxis, die in Sekunden wissen will: Wie viel haben wir diesen Monat verkauft, und welches Produkt l\u00e4uft am besten?', f: ['Eine Datenquelle (Excel oder CSV)', 'Ein interaktives KPI-Dashboard', 'Diagramme und Kennzahlen, die Ihre wichtigsten Fragen beantworten', 'Eine kurze Anleitung zum Lesen des Dashboards'] },
+          { n: 'Standard', d: 'F\u00fcr Daten aus mehreren Quellen, mit einem schriftlichen Bericht, der erkl\u00e4rt, was hinter den Zahlen steckt und was zu tun ist.', eg: 'Ein Online-Shop, der Shop-Ums\u00e4tze, Werbekosten und eine Lagerdatei zusammenf\u00fchrt, um zu sehen, welches Produkt Geld bringt und welche Anzeige es verschwendet.', f: ['Bis zu 3 Datenquellen', 'Interaktives KPI-Dashboard', 'Schriftlicher Analysebericht wie in den Beispielen oben', 'Eine Zusammenfassung der wichtigsten Erkenntnisse und der n\u00e4chsten Schritte'] },
+          { n: 'Advanced', d: 'F\u00fcr Unternehmen mit gro\u00dfen Datenmengen, die ein vollst\u00e4ndiges, tiefgehendes Bild f\u00fcr die Gesch\u00e4ftsleitung und als Entscheidungsgrundlage brauchen.', eg: 'Ein Vertriebsunternehmen oder eine Fabrik mit Zehntausenden Bestellungen, das wissen will, wo Gewinn versickert und wo Lieferungen sich verz\u00f6gern, mit einer Zusammenfassung f\u00fcr die Management-Besprechung.', f: ['Gro\u00dfe Datens\u00e4tze (100.000+ Zeilen)', 'Ein mehrseitiges Dashboard, jede Seite mit eigenem Analyseblickwinkel', 'Vollst\u00e4ndiger Analysebericht', 'Management-Zusammenfassung f\u00fcr die Gesch\u00e4ftsleitung'] }
+        ]
+      },
+      web: {
+        eyebrow: 'Preise', h: 'Pakete f\u00fcr Website-Design', p: 'Klare Preise nach der Gr\u00f6\u00dfe der Website, die Sie brauchen.', s: 'Website-Design',
+        perks: [], fine: '',
+        pk: [
+          { n: 'Landingpage', d: 'Eine fokussierte Seite, die Ihre Leistung vorstellt und dazu einl\u00e4dt, Sie direkt zu kontaktieren.', eg: 'Ein Coach, eine \u00c4rztin oder ein Handwerker, der eine Seite zum Verlinken aus einem Instagram-Profil oder einer Anzeige m\u00f6chte.', f: ['Eine auf Ihr Gesch\u00e4ft zugeschnittene Seite', '3 Sprachen: Arabisch, Englisch und Spanisch', 'Sieht auf jedem Bildschirm gut aus', 'Kontaktbuttons f\u00fcr WhatsApp und E-Mail'] },
+          { n: 'Business-Website', d: 'Eine vollst\u00e4ndige mehrseitige Website, die Ihr Unternehmen im Detail vorstellt und Kunden hilft, Sie bei Google zu finden und Ihnen zu vertrauen.', eg: 'Ein Bauunternehmen, eine Kanzlei oder ein Schulungszentrum: eine Seite f\u00fcr Leistungen, eine f\u00fcr bisherige Arbeiten, eine \u00fcber das Unternehmen und eine f\u00fcr den Kontakt.', f: ['Bis zu 5 Seiten', '3 Sprachen', 'SEO-Grundlagen, damit man Sie in den Suchergebnissen findet', 'Ihre eigene Domain angebunden', 'Kontaktbuttons f\u00fcr WhatsApp und E-Mail'] },
+          { n: 'Advanced-Website', d: 'Eine gr\u00f6\u00dfere Website mit einem besonderen Besuchererlebnis, mit Buchung, Zahlung oder eigens f\u00fcr Ihr Gesch\u00e4ft gebauten Bereichen.', eg: 'Eine Praxis mit Terminbuchung, ein Lernzentrum, das Kurse pr\u00e4sentiert und Zahlungen annimmt, oder ein Shop, der seine Produkte attraktiv zeigt.', f: ['Bis zu 10 Seiten', 'Buchung, Zahlung oder individuelle Bereiche f\u00fcr Ihr Gesch\u00e4ft', 'Hochwertige Animationen und Interaktionen', '3 Sprachen', 'SEO-Grundlagen und Ihre eigene Domain'] }
+        ]
+      }
     }
   };
 
