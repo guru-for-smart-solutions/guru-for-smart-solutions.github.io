@@ -10,6 +10,7 @@
   if (!root || !mount) return;
 
   var N = 5, cur = 0, hold = false, mjPer = 'm', inView = false, hover = false, ct = null, visLoading = false;
+  var PAGES = ['mr-josef.html', 'automation.html', 'data-analytics.html', 'websites.html', 'academy.html'];
   var APP = 'https://mr-josef-for-social-media.vercel.app', WA = 'https://wa.me/201023290481';
   var ICONS = ["<svg viewBox=\"0 0 64 64\" width=\"60\" height=\"60\" aria-hidden=\"true\" style=\"display:block;overflow:visible\"><rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"14\" fill=\"#25D366\"/><path d=\"M32 12a19 19 0 0 0-16 29l-3 10 11-3a19 19 0 1 0 8-36z\" fill=\"#fff\"/><path d=\"M25 24c0 8 7 15 15 15l3-4-5-3-3 2c-3-1-5-3-6-6l2-3-3-5z\" fill=\"#25D366\"/></svg>", "<svg viewBox=\"0 0 64 64\" width=\"60\" height=\"60\" aria-hidden=\"true\" style=\"display:block;overflow:visible\"><rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"14\" fill=\"#1E9E5A\"/><rect x=\"14\" y=\"14\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#fff\"/><path d=\"M14 26h36M14 38h36M26 14v36\" stroke=\"#1E9E5A\" stroke-width=\"3\"/></svg>", "<svg viewBox=\"0 0 64 64\" width=\"60\" height=\"60\" aria-hidden=\"true\" style=\"display:block;overflow:visible\"><rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"14\" fill=\"#fff\"/><rect x=\"11\" y=\"18\" width=\"42\" height=\"28\" rx=\"4\" fill=\"#EA4335\"/><path d=\"M12 20l20 15 20-15\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linejoin=\"round\"/></svg>", "<svg viewBox=\"0 0 64 64\" width=\"60\" height=\"60\" aria-hidden=\"true\" style=\"display:block;overflow:visible\"><rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"14\" fill=\"#fff\"/><path d=\"M2 16a14 14 0 0 1 14-14h32a14 14 0 0 1 14 14v8H2z\" fill=\"#E24B4A\"/><text x=\"32\" y=\"53\" text-anchor=\"middle\" font-family=\"Montserrat,Inter,sans-serif\" font-weight=\"800\" font-size=\"26\" fill=\"#243A8A\">15</text></svg>"];
   var reduce = w.matchMedia && w.matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -19,7 +20,7 @@
     ar: {
       h: '\u0645\u0646\u062a\u062c\u0627\u062a\u0646\u0627 \u0648\u062e\u062f\u0645\u0627\u062a\u0646\u0627',
       tabs: ['Mr. Josef', '\u0627\u0644\u0623\u062a\u0645\u062a\u0629', '\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a', '\u0627\u0644\u0645\u0648\u0627\u0642\u0639', '\u0627\u0644\u0623\u0643\u0627\u062f\u064a\u0645\u064a\u0629'],
-      prev: '\u0627\u0644\u0633\u0627\u0628\u0642', next: '\u0627\u0644\u062a\u0627\u0644\u064a', price: '\u0627\u0644\u0633\u0639\u0631',
+      more: '\u0645\u0639\u0631\u0641\u0629 \u0627\u0644\u0645\u0632\u064a\u062f', prev: '\u0627\u0644\u0633\u0627\u0628\u0642', next: '\u0627\u0644\u062a\u0627\u0644\u064a', price: '\u0627\u0644\u0633\u0639\u0631',
       s: [
         { tag: '\u0623\u062f\u0627\u0629 \u062c\u0627\u0647\u0632\u0629', title: 'Mr. Josef', desc: '\u0645\u0648\u0638\u0641 \u0630\u0643\u064a \u064a\u062c\u062f\u0648\u0644 \u0645\u0646\u0634\u0648\u0631\u0627\u062a\u0643 \u0648\u064a\u0646\u0634\u0631\u0647\u0627 \u062a\u0644\u0642\u0627\u0626\u064a\u064b\u0627 \u0639\u0644\u0649 \u0645\u0646\u0635\u0627\u062a \u0627\u0644\u062a\u0648\u0627\u0635\u0644\u060c \u0641\u064a \u0627\u0644\u0645\u0648\u0627\u0639\u064a\u062f \u0627\u0644\u062a\u064a \u062a\u062d\u062f\u062f\u0647\u0627.', cta: '\u0627\u0628\u062f\u0623 \u0627\u0644\u062a\u062c\u0631\u0628\u0629 \u0627\u0644\u0645\u062c\u0627\u0646\u064a\u0629' },
         { tag: '\u062e\u062f\u0645\u0629 \u062d\u0633\u0628 \u0627\u0644\u0637\u0644\u0628', title: '\u0627\u0644\u0623\u062a\u0645\u062a\u0629', desc: '\u0646\u062d\u0648\u0651\u0644 \u0634\u063a\u0644\u0643 \u0627\u0644\u0645\u062a\u0643\u0631\u0631 \u0625\u0644\u0649 \u0645\u0633\u0627\u0631\u0627\u062a \u062a\u0639\u0645\u0644 \u0648\u062d\u062f\u0647\u0627\u060c \u062f\u0648\u0646 \u062a\u062f\u062e\u0651\u0644 \u0645\u0646\u0643.', cta: '\u062a\u0648\u0627\u0635\u0644 \u0627\u0644\u0622\u0646 \u0645\u0639 \u0623\u062d\u062f \u0645\u0647\u0646\u062f\u0633\u064a \u0627\u0644\u0623\u062a\u0645\u062a\u0629' },
@@ -39,7 +40,7 @@
     en: {
       h: 'Our products and services',
       tabs: ['Mr. Josef', 'Automation', 'Data Analytics', 'Websites', 'Academy'],
-      prev: 'Previous', next: 'Next', price: 'Price',
+      more: 'Learn more', prev: 'Previous', next: 'Next', price: 'Price',
       s: [
         { tag: 'Ready-made tool', title: 'Mr. Josef', desc: 'A smart assistant that schedules your posts and publishes them automatically on social media, at the times you choose.', cta: 'Start the free trial' },
         { tag: 'Custom service', title: 'Automation', desc: 'We turn your repetitive work into flows that run on their own, with no effort from you.', cta: 'Talk now to one of our automation engineers' },
@@ -59,7 +60,7 @@
     es: {
       h: 'Nuestros productos y servicios',
       tabs: ['Mr. Josef', 'Automatizaci\u00f3n', 'An\u00e1lisis de datos', 'Sitios web', 'Academia'],
-      prev: 'Anterior', next: 'Siguiente', price: 'Precio',
+      more: 'Saber m\u00e1s', prev: 'Anterior', next: 'Siguiente', price: 'Precio',
       s: [
         { tag: 'Herramienta lista', title: 'Mr. Josef', desc: 'Un asistente inteligente que programa tus publicaciones y las publica autom\u00e1ticamente en tus redes sociales, en los horarios que elijas.', cta: 'Empezar la prueba gratuita' },
         { tag: 'Servicio a medida', title: 'Automatizaci\u00f3n', desc: 'Convertimos tu trabajo repetitivo en flujos que funcionan solos, sin que tengas que intervenir.', cta: 'Habla ahora con uno de nuestros ingenieros de automatizaci\u00f3n' },
@@ -92,6 +93,7 @@
 
   var A = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
   var COIN = '<svg ' + A + ' width="16" height="16"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.6 5.3 3.6 8.5s-1.2 6-3.6 8.5c-2.4-2.5-3.6-5.3-3.6-8.5s1.2-6 3.6-8.5z"/></svg>';
+  var MORE_ARR = '<svg class="sc-marr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var CHEV = '<svg ' + A + ' width="14" height="14"><path d="M6 9l6 6 6-6"/></svg>';
 
   function curBtn(id) {
@@ -101,15 +103,16 @@
   }
   /* ---------------------------------------------------------------- panels */
   function panel(i, facts, price, extra) {
-    var s = D().s[i], cls = 'sc-info' + (i === 1 ? ' sc-tight' : '');
+    var s = D().s[i], cls = 'sc-info' + (i < 4 ? ' sc-tight' : '') + (i === 1 ? ' sc-t2' : '');
     var href, attr = '';
     if (i === 0) { href = APP + '/' + lang(); attr = ' target="_blank" rel="noopener"'; }
-    else if (i === 4) { href = '#academy'; }
+    else if (i === 4) { href = PAGES[4]; }
     else { href = WA; attr = ' data-contact-open'; }
     return '<div class="' + cls + '"><span class="sc-tag">' + esc(s.tag) + '</span><h2>' + esc(s.title) + '</h2>' +
       '<p class="sc-d' + (i === 2 || i === 3 ? ' sc-long' : '') + '">' + esc(s.desc) + '</p>' +
       (facts ? '<div class="sc-facts">' + facts + '</div>' : '') + (price || '') +
-      '<a class="sc-cta" href="' + esc(href) + '"' + attr + '>' + esc(s.cta) + '</a></div>';
+      '<div class="sc-actions"><a class="sc-cta" href="' + esc(href) + '"' + attr + '>' + esc(s.cta) + '</a>' +
+      '<a class="sc-more" href="' + PAGES[i] + '">' + esc(D().more) + MORE_ARR + '</a></div></div>';
   }
 
   function josefPrice() {
@@ -145,7 +148,7 @@
       for (var k = 0; k < 4; k++) ex += '<div>' + ICONS[k] + '<span>' + esc(t.ex[k]) + '</span></div>';
       return panel(1, '', '<div class="sc-pbx" style="border:0;padding:0"><span class="sc-exh">' + esc(t.exh) + '<span class="sc-exs">' + esc(t.exs) + '</span></span><div class="sc-ex">' + ex + '</div></div>' +
         '<p class="sc-exn">' + esc(t.note) + '</p>' +
-        '<div class="sc-pbx" style="padding-top:8px"><span class="sc-from">' + esc(t.price) + '</span><b style="font-size:18px;color:#fff">' + esc(t.autoP) + '</b></div>');
+        '<div class="sc-pbx sc-pr" style="padding-top:8px"><span class="sc-from">' + esc(t.price) + '</span><b style="font-size:18px;color:#fff">' + esc(t.autoP) + '</b></div>');
     }
     if (i === 2) return panel(2, '', pkgs('data'));
     if (i === 3) return panel(3, '', pkgs('web'));
@@ -155,24 +158,33 @@
   }
 
   /* ---------------------------------------------------------------- skeleton */
-  var P_ARR = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
-  var N_ARR = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
-  var tabsEl, stage, box, card, slides = [], tabs = [], dots = [], hEl, pBtn, nBtn;
+  var IC = [
+    '<path d="M21 4 3 11l7 2.5L12.5 21 21 4z"/><path d="M10 13.5 21 4"/>',                                   /* Mr. Josef: scheduled posts (paper plane) */
+    '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>',                                                             /* automation: bolt */
+    '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',                                                          /* data: bars */
+    '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/>', /* websites: globe */
+    '<path d="m2 9 10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9v6"/>'            /* academy: cap */
+  ];
+  function ic(i) { return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[i] + '</svg>'; }
+  var PA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+  var NA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
+  var stage, box, card, slides = [], dk = [], hEl, pBtn, nBtn, dock;
 
   function build() {
-    var t = D(), sl = '', tb = '', dt = '', i;
+    var t = D(), sl = '', dt = '', i;
     for (i = 0; i < N; i++) {
       sl += '<section class="sc-slide' + (i === 0 ? ' sc-on' : '') + '" data-i="' + i + '" role="group" aria-roledescription="slide" aria-label="' + esc(t.tabs[i]) + '">' + infoHtml(i) + '<div class="sc-visw" data-visw="' + i + '"></div></section>';
-      tb += '<button type="button" role="tab" class="' + (i === 0 ? 'on' : '') + '" aria-selected="' + (i === 0) + '">' + esc(t.tabs[i]) + '</button>';
-      dt += '<button type="button" class="' + (i === 0 ? 'on' : '') + '" aria-label="' + esc(t.tabs[i]) + '"></button>';
+      dt += '<button type="button" role="tab" class="sc-dk' + (i === 0 ? ' on' : '') + '" aria-selected="' + (i === 0) + '" aria-label="' + esc(t.tabs[i]) + '">' + ic(i) + '<span>' + esc(t.tabs[i]) + '</span></button>';
     }
-    mount.innerHTML = '<h2 class="sc-sr" id="sc-h">' + esc(t.h) + '</h2><div class="sc-tabs" role="tablist" aria-labelledby="sc-h">' + tb + '</div>' +
-      '<div class="sc-stage"><div class="sc-box"><div class="sc-card" aria-roledescription="carousel" aria-labelledby="sc-h">' + sl + '</div></div></div>' +
-      '<div class="sc-nav"><button type="button" class="sc-arr sc-p" aria-label="' + esc(t.prev) + '">' + P_ARR + '</button><div class="sc-ds">' + dt + '</div><button type="button" class="sc-arr sc-n" aria-label="' + esc(t.next) + '">' + N_ARR + '</button></div>';
-    hEl = mount.querySelector('#sc-h'); tabsEl = mount.querySelector('.sc-tabs'); stage = mount.querySelector('.sc-stage');
-    box = mount.querySelector('.sc-box'); card = mount.querySelector('.sc-card');
+    mount.innerHTML = '<h2 class="sc-sr" id="sc-h">' + esc(t.h) + '</h2>' +
+      '<div class="sc-stage"><div class="sc-box"><div class="sc-card" aria-roledescription="carousel" aria-labelledby="sc-h">' + sl +
+      '<div class="sc-hud"><button type="button" class="sc-hb sc-p" aria-label="' + esc(t.prev) + '">' + PA + '</button>' +
+      '<div class="sc-dock" role="tablist" aria-labelledby="sc-h">' + dt + '</div>' +
+      '<button type="button" class="sc-hb sc-n" aria-label="' + esc(t.next) + '">' + NA + '</button></div></div></div></div>';
+    hEl = mount.querySelector('#sc-h'); stage = mount.querySelector('.sc-stage');
+    box = mount.querySelector('.sc-box'); card = mount.querySelector('.sc-card'); dock = mount.querySelector('.sc-dock');
     slides = [].slice.call(mount.querySelectorAll('.sc-slide'));
-    tabs = [].slice.call(tabsEl.children); dots = [].slice.call(mount.querySelectorAll('.sc-ds button'));
+    dk = [].slice.call(dock.children);
     pBtn = mount.querySelector('.sc-p'); nBtn = mount.querySelector('.sc-n');
   }
 
@@ -181,7 +193,7 @@
     var t = D();
     hEl.textContent = t.h;
     for (var i = 0; i < N; i++) {
-      tabs[i].textContent = t.tabs[i]; dots[i].setAttribute('aria-label', t.tabs[i]); slides[i].setAttribute('aria-label', t.tabs[i]);
+      dk[i].setAttribute('aria-label', t.tabs[i]); dk[i].lastChild.textContent = t.tabs[i]; slides[i].setAttribute('aria-label', t.tabs[i]);
       var old = slides[i].querySelector('.sc-info'), tmp = d.createElement('div');
       tmp.innerHTML = infoHtml(i);
       slides[i].replaceChild(tmp.firstChild, old);
@@ -192,19 +204,21 @@
 
   /* ---------------------------------------------------------------- slides */
   function place() {
-    var sgn = isRtl() ? -1 : 1;
-    for (var k = 0; k < N; k++) {
+    var sgn = isRtl() ? -1 : 1, k;
+    for (k = 0; k < N; k++) {
       var s = slides[k], on = k === cur;
       s.classList.toggle('sc-on', on);
       s.style.transform = 'translateX(' + (sgn * (k - cur) * 100) + '%)';
       if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
-    }
-    for (k = 0; k < N; k++) {
-      tabs[k].classList.toggle('on', k === cur); tabs[k].setAttribute('aria-selected', k === cur);
-      dots[k].classList.toggle('on', k === cur);
+      dk[k].classList.toggle('on', on); dk[k].setAttribute('aria-selected', on);
     }
   }
-  function show(i) { cur = (i + N) % N; place(); fillVis(cur); count(); w.setTimeout(function () { fillVis((cur + 1) % N); }, 700); fit(); }
+  /* the thin line inside the active tab is the autoplay timer: when it finishes, the next screen comes */
+  function arm() {
+    card.classList.remove('sc-auto'); void card.offsetWidth;
+    if (!hold && !reduce) card.classList.add('sc-auto');
+  }
+  function show(i) { cur = (i + N) % N; place(); arm(); fillVis(cur); count(); w.setTimeout(function () { fillVis((cur + 1) % N); }, 700); fit(); }
   function user(i) { hold = true; show(i); }
   function count() {
     var el = mount.querySelector('.sc-cnt'); if (!el) return;
@@ -224,7 +238,7 @@
   function loadVis() {
     if (w.GURU_SHOWCASE_VIS) { fillVis(cur); return; }
     if (visLoading) return; visLoading = true;
-    var sc = d.createElement('script'); sc.async = true; sc.src = 'assets/showcase/guru-showcase-vis.js?v=1';
+    var sc = d.createElement('script'); sc.async = true; sc.src = 'assets/showcase/guru-showcase-vis.js?v=3';
     sc.onload = function () { fillVis(cur); w.setTimeout(function () { fillVis((cur + 1) % N); }, 900); };
     sc.onerror = function () { visLoading = false; };
     d.head.appendChild(sc);
@@ -245,12 +259,13 @@
     }
   }
 
-  /* ---------------------------------------------------------------- events */
+  /* ---------------------------------------------------------------- input: click, keys, swipe, trackpad */
+  var ratio = 0;           /* how much of the card is on screen (0..1) */
+  function typing(t) { return t && t.closest && t.closest('input,textarea,select,[contenteditable=""],[contenteditable="true"],[role="listbox"],[role="menu"],[role="dialog"],.cx-modal,.gp-pop'); }
   function bind() {
     mount.addEventListener('click', function (e) {
       var tg = e.target, b;
-      if ((b = tg.closest('.sc-tabs button'))) { user(tabs.indexOf(b)); return; }
-      if ((b = tg.closest('.sc-ds button'))) { user(dots.indexOf(b)); return; }
+      if ((b = tg.closest('.sc-dk'))) { user(dk.indexOf(b)); return; }
       if (tg.closest('.sc-p')) { user(cur - 1); return; }
       if (tg.closest('.sc-n')) { user(cur + 1); return; }
       if ((b = tg.closest('[data-sc-per]'))) {
@@ -260,12 +275,14 @@
         var nb = slides[0].querySelector('[data-sc-per="' + mjPer + '"]'); if (nb) nb.focus({ preventScroll: true });
       }
     });
-    root.addEventListener('keydown', function (e) {
+    /* left / right arrow keys work by themselves while the card is on screen (no click needed) */
+    d.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      var tg = e.target; if (tg.closest && tg.closest('input,textarea')) return;
-      var fwd = (e.key === 'ArrowLeft') === isRtl();
-      user(cur + (fwd ? 1 : -1)); e.preventDefault();
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (ratio < 0.4 || typing(e.target) || d.querySelector('.cx-modal,.gp-pop:not([hidden])')) return;
+      user(cur + ((e.key === 'ArrowLeft') === isRtl() ? 1 : -1)); e.preventDefault();
     });
+    /* touch / mouse drag */
     var sx = null, sy = null;
     card.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
     card.addEventListener('pointercancel', function () { sx = null; });
@@ -273,26 +290,32 @@
       if (sx === null) return;
       var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
       if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
-      /* the next screen sits on the reading-end side: left in RTL, right in LTR, so dragging toward the start side brings it */
       user(cur + ((dx > 0) === isRtl() ? 1 : -1));
     });
+    /* laptop trackpad: two fingers sliding sideways. One gesture = one step; the inertia tail is ignored. */
+    var acc = 0, wLock = false, wIdle = 0;
+    card.addEventListener('wheel', function (e) {
+      var ax = Math.abs(e.deltaX), ay = Math.abs(e.deltaY);
+      if (ax < 2 || ax < ay * 1.2) return;        /* vertical scrolling stays normal */
+      e.preventDefault();                          /* no accidental browser back / forward */
+      w.clearTimeout(wIdle); wIdle = w.setTimeout(function () { acc = 0; wLock = false; }, 170);
+      if (wLock) return;
+      acc += e.deltaX;
+      if (Math.abs(acc) > 48) { wLock = true; user(cur + ((acc < 0) === isRtl() ? 1 : -1)); acc = 0; }
+    }, { passive: false });
     root.addEventListener('mouseenter', function () { hover = true; });
     root.addEventListener('mouseleave', function () { hover = false; });
-    root.addEventListener('focusin', function () { hover = true; });
-    root.addEventListener('focusout', function () { hover = false; });
+    dock.addEventListener('animationend', function (e) { if (/prog$/.test(e.animationName) && !hold) show(cur + 1); });
   }
 
   /* ---------------------------------------------------------------- start */
-  build(); place(); bind(); fit(); count();
+  build(); place(); bind(); fit(); count(); arm();
 
   if (w.IntersectionObserver) {
-    new w.IntersectionObserver(function (es) {
-      var on = es[0].isIntersecting; inView = on; root.classList.toggle('sc-idle', !on); if (on) loadVis();
-    }, { rootMargin: '500px 0px 500px 0px' }).observe(root);
-    new w.IntersectionObserver(function (es) { inView = es[0].isIntersecting; root.classList.toggle('sc-idle', !inView); }, { threshold: 0.15 }).observe(card);
-  } else { inView = true; loadVis(); }
-
-  w.setInterval(function () { if (!hold && inView && !hover && !d.hidden && !reduce) show(cur + 1); }, 9000);
+    new w.IntersectionObserver(function (es) { if (es[0].isIntersecting) loadVis(); }, { rootMargin: '500px 0px 500px 0px' }).observe(root);
+    var steps = []; for (var q = 0; q <= 20; q++) steps.push(q / 20);
+    new w.IntersectionObserver(function (es) { ratio = es[0].intersectionRatio; inView = es[0].isIntersecting; root.classList.toggle('sc-idle', !inView || d.hidden); }, { threshold: steps }).observe(card);
+  } else { inView = true; ratio = 1; loadVis(); }
   d.addEventListener('visibilitychange', function () { root.classList.toggle('sc-idle', d.hidden || !inView); });
 
   if (w.ResizeObserver) new w.ResizeObserver(fit).observe(mount); else w.addEventListener('resize', fit);
