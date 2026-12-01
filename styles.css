@@ -677,7 +677,7 @@ html[dir="ltr"] .cx-item:hover .cx-go{transform:scaleX(-1) translateX(3px)}
 @keyframes cxItem{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes cxFade{from{opacity:0}to{opacity:1}}
 
-.fab-wrap{position:fixed;inset-inline-end:clamp(14px,2vw,26px);bottom:clamp(16px,3vw,28px);z-index:60;display:grid;gap:16px}
+.fab-wrap{position:fixed;right:clamp(14px,2vw,26px);bottom:clamp(16px,3vw,28px);z-index:60;display:grid;gap:16px}
 .fab{--c1:#34e07a;--c2:#0e9f5a;position:relative;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;color:#fff;isolation:isolate;
   background:radial-gradient(120% 120% at 30% 18%,var(--c1),var(--c2) 72%);
   box-shadow:0 16px 30px -10px var(--c2),0 4px 10px rgba(5,11,31,.25),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.18);
@@ -690,8 +690,7 @@ html[dir="ltr"] .cx-item:hover .cx-go{transform:scaleX(-1) translateX(3px)}
 .fab:hover,.fab:focus-visible{transform:translateY(-4px) scale(1.06);box-shadow:0 22px 36px -10px var(--c2),0 6px 14px rgba(5,11,31,.3),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.18);outline:none}
 .fab:hover .fab-ico,.fab:focus-visible .fab-ico{transform:rotate(-8deg) scale(1.08)}
 .fab:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 70%,#fff);outline-offset:4px}
-.fab-tip{position:absolute;inset-inline-end:calc(100% + 14px);top:50%;transform:translateY(-50%) translateX(8px);opacity:0;pointer-events:none;white-space:nowrap;padding:8px 14px;border-radius:999px;font:700 .85rem var(--font-ar,inherit);color:var(--text);background:var(--surface);border:1px solid color-mix(in srgb,var(--c2) 55%,var(--line));box-shadow:0 12px 24px -12px rgba(5,11,31,.45);transition:opacity .25s,transform .25s}
-html[dir="rtl"] .fab-tip{transform:translateY(-50%) translateX(-8px)}
+.fab-tip{position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%) translateX(8px);opacity:0;pointer-events:none;white-space:nowrap;padding:8px 14px;border-radius:999px;font:700 .85rem var(--font-ar,inherit);color:var(--text);background:var(--surface);border:1px solid color-mix(in srgb,var(--c2) 55%,var(--line));box-shadow:0 12px 24px -12px rgba(5,11,31,.45);transition:opacity .25s,transform .25s}
 .fab:hover .fab-tip,.fab:focus-visible .fab-tip{opacity:1;transform:translateY(-50%)}
 @keyframes fabRing{0%{transform:scale(.92);opacity:.55}70%,100%{transform:scale(1.5);opacity:0}}
 @media (max-width:700px){.fab{width:54px;height:54px}.fab-ico svg{width:23px;height:23px}.fab-tip{display:none}.fab-wrap{gap:13px}}
@@ -778,7 +777,6 @@ html[dir="rtl"] .rv-arrow svg{transform:scaleX(-1)}
     0 1px 0 #d3dae7,0 2px 0 #c9d1e0,0 12px 16px -8px rgba(5,11,31,.5),0 6px 16px -4px color-mix(in srgb,var(--c2) 70%,transparent),
     inset 0 3px 6px rgba(40,60,100,.22),inset 0 0 0 1px rgba(255,255,255,.7)}
 .fab.has-logo .fab-tip{transform:translateY(-50%) translateX(8px) translateZ(0)}
-html[dir="rtl"] .fab.has-logo .fab-tip{transform:translateY(-50%) translateX(-8px)}
 .fab.has-logo:hover .fab-tip,.fab.has-logo:focus-visible .fab-tip{transform:translateY(-50%)}
 @media (max-width:700px){.fab.has-logo{width:58px;height:58px}.fab.has-logo .fab-ico img{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){.fab{animation:none;transform:none}.fab:hover,.fab:focus-visible{transform:none}.fab.has-logo::after{display:none}}
@@ -979,5 +977,5 @@ html[lang="ar"] .mj-ba-tag{font-family:var(--font-ar);letter-spacing:0;text-tran
 @media (max-width:640px){.sf-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px;padding-block:38px 24px}.sf-col-con{grid-column:1/-1}.sf-bar-in{flex-direction:column;align-items:flex-start}}
 .sf-col a.btn{color:var(--on-gold);font-weight:800;text-decoration:none}
 .sf-col a.btn:hover{color:var(--on-gold);text-decoration:none}
-@media (min-width:641px){.sf-bar-in{padding-inline-end:92px}}
+@media (min-width:641px){.sf-bar-in{padding-inline-end:0;padding-right:92px}}
 @media (max-width:640px){.sf-bar-in{padding-bottom:92px}}
