@@ -115,7 +115,7 @@
       mj_q5:'\u0647\u0644 \u0623\u0633\u062a\u0637\u064a\u0639 \u0627\u0644\u0625\u0644\u063a\u0627\u0621 \u0623\u0648 \u0627\u0633\u062a\u0631\u062c\u0627\u0639 \u0627\u0644\u0645\u0628\u0644\u063a\u061f',
       mj_a5:'\u064a\u0645\u0643\u0646\u0643 \u0627\u0644\u0625\u0644\u063a\u0627\u0621 \u0641\u064a \u0623\u064a \u0648\u0642\u062a. \u0623\u0645\u0627 \u0627\u0644\u0627\u0633\u062a\u0631\u062c\u0627\u0639 \u0641\u0644\u0647 \u0634\u0631\u0648\u0637 \u0648\u0627\u0636\u062d\u0629 \u0645\u0643\u062a\u0648\u0628\u0629 \u0641\u064a \u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u0627\u0633\u062a\u0631\u062c\u0627\u0639\u060c \u0627\u0642\u0631\u0623\u0647\u0627 \u0642\u0628\u0644 \u0623\u0646 \u062a\u0634\u062a\u0631\u0643.',
       mj_q6:'\u0628\u0623\u064a \u0644\u063a\u0627\u062a \u062a\u0639\u0645\u0644 \u0627\u0644\u0623\u062f\u0627\u0629\u061f',
-      mj_a6:'\u062a\u062a\u0648\u0641\u0631 \u0627\u0644\u0623\u062f\u0627\u0629 \u0628\u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0648\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629 \u0648\u0627\u0644\u0625\u0633\u0628\u0627\u0646\u064a\u0629. \u0648\u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064a\u0629 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d\u0629 \u062f\u0627\u062e\u0644 \u0627\u0644\u0623\u062f\u0627\u0629 \u062d\u0627\u0644\u064a\u064b\u0627\u060c \u0648\u0647\u064a \u0645\u062a\u0627\u062d\u0629 \u0641\u064a \u0645\u0648\u0642\u0639\u0646\u0627 \u0641\u0642\u0637.',
+      mj_a6:'\u062a\u062a\u0648\u0641\u0631 \u0627\u0644\u0623\u062f\u0627\u0629 \u0628\u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0648\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629 \u0648\u0627\u0644\u0625\u0633\u0628\u0627\u0646\u064a\u0629 \u0648\u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064a\u0629.',
       mj_q7:'\u0643\u064a\u0641 \u0623\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u064a\u061f',
       mj_a7:'\u0628\u062d\u0633\u0627\u0628 \u062c\u0648\u062c\u0644 \u0623\u0648 GitHub\u060c \u0641\u064a \u0623\u0642\u0644 \u0645\u0646 \u062f\u0642\u064a\u0642\u0629\u060c \u0648\u062f\u0648\u0646 \u0643\u0644\u0645\u0629 \u0645\u0631\u0648\u0631 \u062c\u062f\u064a\u062f\u0629.',
       mj_q8:'\u0644\u062f\u064a \u0633\u0624\u0627\u0644 \u0622\u062e\u0631\u060c \u0623\u064a\u0646 \u0623\u062c\u062f \u0627\u0644\u0645\u0633\u0627\u0639\u062f\u0629\u061f',
@@ -321,7 +321,7 @@
       mj_q5:'Can I cancel or get a refund?',
       mj_a5:'You can cancel at any time. Refunds follow clear conditions written in the refund policy, so read it before you subscribe.',
       mj_q6:'Which languages does the tool support?',
-      mj_a6:'The tool is available in Arabic, English and Spanish. German is not available inside the tool yet, only on our website.',
+      mj_a6:'The tool is available in Arabic, English, Spanish and German.',
       mj_q7:'How do I sign in?',
       mj_a7:'With your Google or GitHub account, in under a minute, with no new password.',
       mj_q8:'I have another question. Where do I get help?',
@@ -527,7 +527,7 @@
       mj_q5:'\u00bfPuedo cancelar o pedir un reembolso?',
       mj_a5:'Puedes cancelar cuando quieras. Los reembolsos siguen condiciones claras escritas en la pol\u00edtica de reembolso; l\u00e9ela antes de suscribirte.',
       mj_q6:'\u00bfEn qu\u00e9 idiomas funciona la herramienta?',
-      mj_a6:'La herramienta est\u00e1 disponible en \u00e1rabe, ingl\u00e9s y espa\u00f1ol. El alem\u00e1n a\u00fan no est\u00e1 disponible dentro de la herramienta, solo en nuestro sitio web.',
+      mj_a6:'La herramienta est\u00e1 disponible en \u00e1rabe, ingl\u00e9s, espa\u00f1ol y alem\u00e1n.',
       mj_q7:'\u00bfC\u00f3mo inicio sesi\u00f3n?',
       mj_a7:'Con tu cuenta de Google o GitHub, en menos de un minuto y sin contrase\u00f1a nueva.',
       mj_q8:'Tengo otra pregunta, \u00bfd\u00f3nde encuentro ayuda?',
@@ -733,7 +733,7 @@
       mj_q5:'Kann ich k\u00fcndigen oder eine R\u00fcckerstattung bekommen?',
       mj_a5:'Sie k\u00f6nnen jederzeit k\u00fcndigen. F\u00fcr R\u00fcckerstattungen gelten klare Bedingungen in der R\u00fcckerstattungsrichtlinie, lesen Sie sie vor dem Abschluss.',
       mj_q6:'In welchen Sprachen funktioniert das Tool?',
-      mj_a6:'Das Tool gibt es auf Arabisch, Englisch und Spanisch. Deutsch ist im Tool noch nicht verf\u00fcgbar, nur auf unserer Website.',
+      mj_a6:'Das Tool gibt es auf Arabisch, Englisch, Spanisch und Deutsch.',
       mj_q7:'Wie melde ich mich an?',
       mj_a7:'Mit Ihrem Google- oder GitHub-Konto, in unter einer Minute und ohne neues Passwort.',
       mj_q8:'Ich habe eine andere Frage. Wo bekomme ich Hilfe?',
@@ -1019,7 +1019,7 @@
     document.querySelectorAll('[data-lang]').forEach(function(b){
       b.setAttribute('aria-checked', String(b.dataset.lang === lang));
     });
-    document.querySelectorAll('[data-shot]').forEach(function(i){ i.src = i.dataset.shot.replace('{lang}', lang === 'de' ? 'en' : lang); });
+    document.querySelectorAll('[data-shot]').forEach(function(i){ i.src = i.dataset.shot.replace('{lang}', lang); });
     var cur = document.getElementById('lang-cur');
     if (cur) cur.textContent = {ar:'العربية', en:'English', es:'Español', de:'Deutsch'}[lang];
     document.querySelectorAll('[data-app-link]').forEach(function(el){ el.setAttribute('href', el.getAttribute('data-app-link') + '/' + (lang === 'de' ? 'en' : lang)); });

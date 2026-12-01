@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=48">
+<link rel="stylesheet" href="styles.css?v=49">
 <style>.ph.ph-img{padding:0;overflow:hidden;aspect-ratio:1/1;height:auto;min-height:0;border:0;background:none}.ph.ph-img img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}</style>
 </head>
 <body>
@@ -160,13 +160,52 @@
 </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap foot-pay" id="foot-pay"></div>
-  <nav class="wrap foot-links" data-i18n-aria="polNavAria" aria-label="Policies"><a href="policies.html#refund" data-i18n="polRefund"></a><a href="policies.html#terms" data-i18n="polTerms"></a><a href="policies.html#privacy" data-i18n="polPrivacy"></a><a href="policies.html#delivery" data-i18n="polDelivery"></a></nav>
-  <div class="wrap foot">
-    <span dir="ltr">&#xA9; <span id="yr"></span> Guru for Smart Solutions</span>
-    <span data-i18n="footNote"></span>
+<footer class="site-footer" id="site-footer">
+  <div class="wrap sf-main">
+    <div class="sf-brand">
+      <a class="sf-logo" href="index.html" aria-label="Guru"><img src="assets/logo.png" alt="" width="46" height="46"><span><strong>GURU</strong><small>For Smart Solutions</small></span></a>
+      <p class="sf-desc" data-ft="desc">أدوات جاهزة وخدمات أتمتة وتحليل بيانات ومواقع إلكترونية، من مهندسين يبنون كل شيء بعناية.</p>
+    </div>
+    <nav class="sf-col" aria-label="Products"><h3 data-ft="hProd">المنتجات والخدمات</h3><ul>
+      <li><a href="mr-josef.html">Mr. Josef</a></li>
+      <li><a href="automation.html"><span data-ft="aut"></span></a></li>
+      <li><a href="data-analytics.html"><span data-ft="data"></span></a></li>
+      <li><a href="websites.html"><span data-ft="web"></span></a></li>
+      <li><a href="academy.html">Guru Academy</a></li>
+      <li><a href="crm.html">Guru CRM</a> <span class="sf-tag" data-ft="soon">قريبًا</span></li>
+    </ul></nav>
+    <nav class="sf-col" aria-label="Company"><h3 data-ft="hCo">الشركة</h3><ul>
+      <li><a href="index.html"><span data-ft="home"></span></a></li>
+      <li><a href="index.html#reviews"><span data-ft="rev"></span></a></li>
+      <li><a href="supply-chain/index.html"><span data-ft="work"></span></a></li>
+    </ul></nav>
+    <nav class="sf-col" aria-label="Support"><h3 data-ft="hSup">الدعم والسياسات</h3><ul>
+      <li><a href="policies.html#refund"><span data-ft="refund"></span></a></li>
+      <li><a href="policies.html#terms"><span data-ft="terms"></span></a></li>
+      <li><a href="policies.html#privacy"><span data-ft="privacy"></span></a></li>
+      <li><a href="policies.html#delivery"><span data-ft="delivery"></span></a></li>
+    </ul></nav>
+    <div class="sf-col sf-col-con"><h3 data-ft="hCon">تواصل</h3>
+      <p class="sf-via" data-ft="via">عبر واتساب أو البريد الإلكتروني</p>
+      <a class="btn btn-gold" href="https://wa.me/201023290481" data-contact-open><span data-ft="talk">تواصل معنا</span></a>
+      <div class="sf-chips">
+        <a class="sf-chip" href="https://wa.me/201023290481" data-contact-open><img src="assets/icons/whatsapp.png" alt="" width="18" height="18"><span data-ft="wa">واتساب</span></a>
+        <a class="sf-chip" href="mailto:customer.care.withme@gmail.com" data-contact-open><img src="assets/icons/gmail.png" alt="" width="18" height="18"><span data-ft="mail">البريد الإلكتروني</span></a>
+      </div>
+    </div>
   </div>
+  <div class="wrap sf-trust">
+    <p class="sf-paynote" data-ft="pay">تتم معالجة المدفوعات عبر بوابات دفع شريكة.</p>
+    <div class="foot-pay" id="foot-pay"></div>
+  </div>
+  <div class="sf-bar"><div class="wrap sf-bar-in">
+    <div class="sf-copy"><span dir="ltr">&#xA9; <span id="yr"></span> <b>Guru for Smart Solutions</b></span><span data-ft="rights">جميع الحقوق محفوظة</span></div>
+    <div class="sf-end">
+      <span class="sf-langs"><span data-ft="lang">اللغة</span>
+        <span class="sf-seg" role="group" data-ft-aria="langAria" aria-label="Language"><button type="button" data-fl="ar" aria-label="العربية">AR</button><button type="button" data-fl="en" aria-label="English">EN</button><button type="button" data-fl="es" aria-label="Español">ES</button><button type="button" data-fl="de" aria-label="Deutsch">DE</button></span></span>
+      <button type="button" class="sf-top" data-ft-top><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-ft="top">العودة للأعلى</span></button>
+    </div>
+  </div></div>
 </footer>
 
 <script src="assets/guru-i18n.js?v=8"></script>
@@ -176,5 +215,6 @@
 <script src="assets/guru-header.js?v=2"></script>
 <script src="assets/guru-contact.js?v=2"></script>
 <script src="assets/guru-fab3d.js?v=1" defer></script>
+<script src="assets/guru-footer.js?v=1" defer></script>
 </body>
 </html>
