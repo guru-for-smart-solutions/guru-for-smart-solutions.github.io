@@ -2,8 +2,8 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 /* Guru site bridge (early): start in the visitor's language/theme, before anything is drawn. */
-try{var _q=location.search,_l=(/[?&]lang=(ar|en|es)/.exec(_q)||[])[1],_t=(/[?&]theme=(dark|light)/.exec(_q)||[])[1];
-  if(!_l){try{_l=localStorage.getItem("guru-lang")}catch(_e){}if(_l!=="ar"&&_l!=="en"&&_l!=="es")_l=null}
+try{var _q=location.search,_l=(/[?&]lang=(ar|en|es|de)/.exec(_q)||[])[1],_t=(/[?&]theme=(dark|light)/.exec(_q)||[])[1];
+  if(!_l){try{_l=localStorage.getItem("guru-lang")}catch(_e){}if(_l!=="ar"&&_l!=="en"&&_l!=="es"&&_l!=="de")_l=null}
   if(_l){try{localStorage.setItem("drb-lang",_l)}catch(_e){}}
   if(_t)document.documentElement.setAttribute("data-theme",_t);
 }catch(_e){}
@@ -165,6 +165,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--grid);font-si
         <button data-lang="ar" aria-pressed="false">العربية</button>
         <button data-lang="en" aria-pressed="true">English</button>
         <button data-lang="es" aria-pressed="false">Español</button>
+        <button data-lang="de" aria-pressed="false">Deutsch</button>
       </div>
     </div>
   </header>
@@ -187,7 +188,7 @@ const RES={"overview":{"n":100000,"total_loss":252281185565.0,"mean_loss":252281
 const DIMS=["industry","type","size","backup","severity","response","tier"];
 const MI={n:7,loss:8,logloss:9,full:10,partial:11,impact:12,resp:13,perm:14};
 const LAB=CUBE.labels; // arrays per dim (index order = CUBE.dims)
-const LOC={en:"en-US",es:"es-ES",ar:"ar-EG-u-nu-latn"};
+const LOC={en:"en-US",es:"es-ES",de:"de-DE",ar:"ar-EG-u-nu-latn"};
 const SERIES=["var(--s1)","var(--s2)"];
 const RAMP=["#cde2fb","#b7d3f6","#9ec5f4","#86b6ef","#6da7ec","#5598e7","#3987e5","#2a78d6","#256abf","#1c5cab","#184f95","#104281","#0d366b"];
 
@@ -204,7 +205,11 @@ const NAMES={
  es:{industry:{"Aerospace":"Aeroespacial","Automotive":"Automotriz","Consumer Goods":"Bienes de consumo","Electronics":"Electrónica","Pharmaceuticals":"Farmacéutica"},
      type:{"Cyber Attack":"Ciberataque","Factory Incident":"Incidente en fábrica","Geopolitical":"Evento geopolítico","Labor Strike":"Huelga laboral","Natural Disaster":"Desastre natural","Port Congestion":"Congestión portuaria"},
      size:{"Large":"Grande","Medium":"Mediano","Small":"Pequeño"},
-     response:{"Alternative Supplier":"Proveedor alternativo","Combined Strategy":"Estrategia combinada","Customer Delay":"Retraso al cliente","Inventory Buffer":"Inventario de seguridad","Production Reroute":"Reorientación de la producción"}}
+     response:{"Alternative Supplier":"Proveedor alternativo","Combined Strategy":"Estrategia combinada","Customer Delay":"Retraso al cliente","Inventory Buffer":"Inventario de seguridad","Production Reroute":"Reorientación de la producción"}},
+ de:{industry:{"Aerospace":"Luft- und Raumfahrt","Automotive":"Automobil","Consumer Goods":"Konsumgüter","Electronics":"Elektronik","Pharmaceuticals":"Pharma"},
+     type:{"Cyber Attack":"Cyberangriff","Factory Incident":"Werksvorfall","Geopolitical":"Geopolitisches Ereignis","Labor Strike":"Streik","Natural Disaster":"Naturkatastrophe","Port Congestion":"Hafenstau"},
+     size:{"Large":"Groß","Medium":"Mittel","Small":"Klein"},
+     response:{"Alternative Supplier":"Alternativer Lieferant","Combined Strategy":"Kombinierte Strategie","Customer Delay":"Kundenverzögerung","Inventory Buffer":"Sicherheitsbestand","Production Reroute":"Produktionsumleitung"}}
 };
 const T={
 en:{
@@ -282,7 +287,7 @@ en:{
  q6:"The data is observational. Adjusted effects are associations after controlling for the factors listed, not proven causes.",
  q7:"Customer delay and inventory buffer are almost never used at severity 5, so their comparison there rests on few cases.",
  q8:"The structure is unusually regular (region has no effect at all), which suggests simulated or standardised data. Treat the figures as an exercise, not as evidence about real firms.",
- foot:"All figures are computed from the source file in one script; the three languages and every chart share the same numbers."
+ foot:"All figures are computed from the source file in one script; the four languages and every chart share the same numbers."
 },
 ar:{
  title:"تعافي سلسلة التوريد من التعطّلات",
@@ -359,7 +364,7 @@ ar:{
  q6:"البيانات رصدية. الآثار المعدَّلة هي ارتباطات بعد تثبيت العوامل المذكورة وليست أسبابًا مثبتة.",
  q7:"نادرًا ما يُستخدم تأجيل التسليم للعملاء أو المخزون الاحتياطي عند الشدة 5، لذلك تستند المقارنة هناك إلى حالات قليلة.",
  q8:"البنية منتظمة على نحو غير معتاد (فالمنطقة بلا أي أثر)، ما يوحي ببيانات محاكاة أو موحّدة. تعامل مع الأرقام بوصفها تمرينًا لا دليلًا على شركات حقيقية.",
- foot:"حُسبت جميع الأرقام من الملف المصدر في برنامج واحد، وتشترك اللغات الثلاث وكل الرسوم في الأرقام نفسها."
+ foot:"حُسبت جميع الأرقام من الملف المصدر في برنامج واحد، وتشترك اللغات الأربع وكل الرسوم في الأرقام نفسها."
 },
 es:{
  title:"Recuperación ante interrupciones de la cadena de suministro",
@@ -436,8 +441,86 @@ es:{
  q6:"Los datos son observacionales. Los efectos ajustados son asociaciones tras controlar los factores indicados, no causas demostradas.",
  q7:"El retraso al cliente y el inventario de seguridad casi no se usan con gravedad 5, por lo que su comparación allí se apoya en pocos casos.",
  q8:"La estructura es inusualmente regular (la región no tiene ningún efecto), lo que sugiere datos simulados o estandarizados. Trate las cifras como un ejercicio, no como evidencia sobre empresas reales.",
- foot:"Todas las cifras se calculan desde el archivo de origen en un solo programa; los tres idiomas y todos los gráficos comparten los mismos números."
-}};
+ foot:"Todas las cifras se calculan desde el archivo de origen en un solo programa; los cuatro idiomas y todos los gráficos comparten los mismos números."
+},
+de:{
+ title:"Erholung von Lieferkettenstörungen",
+ lede:n=>`${n} Störungsvorfälle. Umsatzverlust in US-Dollar, Erholung in Tagen.`,
+ man:n=>`Datensätze DIS-000001 bis DIS-${String(n).padStart(6,"0")}`,
+ tabE:"Management-Übersicht",tabA:"Analysten-Arbeitsbereich",
+ filters:"Filter",reset:"Zurücksetzen",showing:(a,b)=>`${a} von ${b} Vorfällen angezeigt`,
+ d:{industry:"Branche",type:"Störungsart",size:"Lieferantengröße",backup:"Ersatzlieferant",severity:"Schweregrad",response:"Reaktionsstrategie",tier:"Lieferantenebene"},
+ yes:"Mit Ersatzlieferant",no:"Ohne Ersatzlieferant",sev:v=>`Schweregrad ${v}`,tier:v=>`Ebene ${v}`,
+ days:v=>"Tage",
+ incN:"Vorfälle",kLoss:"Gesamter Umsatzverlust",kInc:"Vorfälle",kAvg:"Durchschnittlicher Verlust je Vorfall",kFull:"Durchschnittliche vollständige Erholung",kPerm:"Dauerhafter Lieferantenwechsel",kBackup:"Abdeckung durch Ersatzlieferanten",
+ vsAll:"im Vergleich zu allen Vorfällen",same:"wie bei allen Vorfällen",
+ kNote:"Die Zahlen folgen den Filtern. Pfeile vergleichen mit allen Vorfällen. Durchschnitte werden von wenigen sehr großen Verlusten verzerrt.",
+ noData:"Keine Vorfälle entsprechen diesen Filtern.",
+ findH:"Was die Daten zeigen",fullData:"Basiert auf allen Vorfällen; von den Filtern nicht betroffen.",
+ f1t:"Lieferantengröße, Branche und Schweregrad bestimmen die Höhe des Verlusts",
+ f1b:(a,b,c,x,y,z)=>`Wird ein Faktor aus dem Modell entfernt, sinkt die erklärte Variation um ${a} Punkte bei der Lieferantengröße, ${b} bei der Branche und ${c} beim Schweregrad. Gegenüber der Referenzgruppe (kleiner Lieferant, Konsumgüter, Schweregrad 1) liegt der typische Verlust bei ${x} für einen großen Lieferanten, bei ${y} für die Luft- und Raumfahrt und bei ${z} bei Schweregrad 5. Region, Störungsart und Reaktionsstrategie tragen kaum noch etwas bei, sobald diese Faktoren bekannt sind.`,
+ f2t:"Ein Ersatzlieferant verkürzt die Erholung, senkt aber den Verlust nicht",
+ f2b:(a,d,w,wo,l)=>`Bei konstant gehaltener Größe, Branche, Art, Schweregrad, Ebene und Region ist die vollständige Erholung mit Ersatzlieferant um ${a} kürzer (etwa ${d} Tage pro Vorfall; Median ${w} gegenüber ${wo} Tagen unbereinigt). Der Umsatzverlust bleibt unverändert (${l}, nicht signifikant).`,
+ f3t:"Der Wechsel zu einem alternativen Lieferanten ist die schnellste Reaktion",
+ f3b:(cd,pr,cs,ib,cm,sh)=>`Im Vergleich zum alternativen Lieferanten dauert die vollständige Erholung bei Kundenverzögerung ${cd} länger, bei Produktionsumleitung ${pr}, bei der kombinierten Strategie ${cs} und bei Sicherheitsbestand ${ib}. Die kombinierte Strategie sieht unbereinigt am schlechtesten aus (Median ${cm} Tage), weil sie bei den schwersten Ereignissen eingesetzt wird (${sh} der Fälle mit Schweregrad 5).`,
+ f4t:"Einen Tag früher zu reagieren verkürzt die Erholung nicht von selbst",
+ f4b:(a,b,c,d,e,lo,hi)=>`Schnell Reagierende erholen sich in den Rohdaten rascher (Median ${a} Tage bei 1 Tag gegenüber ${b} bei 15 oder mehr), aber ${c} von ihnen haben einen Ersatzlieferanten gegenüber ${d}. Wenn Ersatzlieferant, Schweregrad und Strategie konstant gehalten werden, verändert jeder zusätzliche Tag bis zur Reaktion die Erholung um ${e} (95-%-Intervall ${lo} bis ${hi}).`,
+ f5t:"Das Risiko konzentriert sich auf eine kleine Gruppe von Vorfällen",
+ f5b:(a,b,c,d,e)=>`Die teuersten 10 % der Vorfälle verursachen ${a} des gesamten Verlusts. Große Lieferanten aus Luft- und Raumfahrt und Pharma machen ${b} der Vorfälle aus, aber ${c} des Verlusts, und große Lieferanten stellen ${d} der teuersten 1 % (${e} aller Vorfälle).`,
+ f6t:"Schwere Ereignisse enden oft mit einem dauerhaften Lieferantenwechsel",
+ f6b:(a,b,c,d,e,f)=>`${a} der Vorfälle enden mit einem dauerhaften Wechsel; bei Schweregrad 4 und 5 sind es ${b}, bei Schweregrad 1 ${c}. Ein Ersatzlieferant halbiert die Chancen (Odds Ratio ${d}). Die Rate steigt von ${e} auf ${f}, sobald die vollständige Erholung etwa 60 Tage überschreitet.`,
+ actH:"Empfohlene Maßnahmen",ev:"Evidenz",evS:"stark",evM:"mittel",pri:n=>`Priorität ${n}`,
+ a1t:"Ersatzlieferanten dort sichern, wo sich die Verluste konzentrieren",
+ a1b:(a,b)=>`Beginnen Sie mit großen Lieferanten aus Luft- und Raumfahrt, Pharma und Automobilbau. Große Lieferanten machen ${a} der Vorfälle aus, aber ${b} der teuersten 10 %.`,
+ a2t:"Den alternativen Lieferanten zur Standardreaktion machen",
+ a2b:(a)=>`Wenn ein Ersatz vorhanden ist, ist der Wechsel die schnellste Option. Die Kundenverzögerung sollte Ereignissen mit niedrigem Schweregrad vorbehalten bleiben; sie verlängert die Erholung um ${a}.`,
+ a3t:"Die Abdeckung durch Ersatzlieferanten verfolgen statt Reaktionszeitziele",
+ a3b:(a,b)=>`Die Abdeckung liegt insgesamt bei ${a} und bei kleinen Lieferanten bei ${b}. Die Reaktionsgeschwindigkeit zeigte keinen eigenständigen Effekt auf die Erholung.`,
+ a4t:"Ereignisse mit Schweregrad 4 und 5 im Voraus planen",
+ a4b:(a,b)=>`Etwa ${a} enden mit einem dauerhaften Lieferantenwechsel, ${b} wenn ein Ersatz vorhanden ist. Legen Sie die Wechselkriterien vor dem Ereignis fest.`,
+ a5t:"Lieferanten der Ebene 1 am genauesten beobachten",
+ a5b:(a,b,c)=>`Vorfälle bei Ebene 1 senken die Produktion im Durchschnitt um ${a}, gegenüber ${b} bei Ebene 4, erholen sich aber etwa ${c} Tage früher.`,
+ c1t:"Wo die Verluste liegen",c1s:"Anteil am gesamten Umsatzverlust neben dem Anteil an den Vorfällen (gefiltert)",c1a:"Nach Lieferantengröße",c1b:"Nach Branche",ofLoss:"des Verlusts",ofInc:"der Vorfälle",
+ c2t:"Erholung mit und ohne Ersatzlieferant",c2s:"Durchschnittliche Tage bis zur vollständigen Erholung, nach Schweregrad (gefiltert)",
+ c3t:"Die Verluste sind konzentriert",c3s:"Kumulierter Anteil am Umsatzverlust, Vorfälle vom größten zum kleinsten geordnet (alle Vorfälle)",
+ c3x:"Anteil der Vorfälle, größter Verlust zuerst",c3y:"Anteil am Gesamtverlust",c3n:(a,b)=>`Die teuersten 10 % der Vorfälle verursachen ${a} des gesamten Verlusts. ${b} der Vorfälle machen 80 % aus.`,
+ tv:"Tabellenansicht",
+ aH:"Analysten-Arbeitsbereich",aSub:"Effektgrößen, Konfidenzintervalle und Modellprüfungen. Die Statistiken nutzen alle Vorfälle; Heatmap und Segmenttabelle folgen den Filtern.",
+ g1t:"Was erklärt den Umsatzverlust?",g1s:"Verlorene erklärte Variation, wenn ein Faktor aus dem Modell entfernt wird (R²-Punkte, logarithmische Skala). Gesamtmodell R² = ",g1h:"Lesehinweis: Größe, Branche und Schweregrad zählen. Art, Region, Ersatzlieferant und Reaktion tragen nichts bei, sobald diese bekannt sind.",
+ g2t:"Wie viel mehr verliert jede Gruppe?",g2s:"Faktor auf den typischen Umsatzverlust gegenüber der Referenzgruppe, übrige Faktoren konstant gehalten",g2h:"Lesehinweis: Ein großer Lieferant verliert etwa 12-mal so viel wie ein kleiner. Die Intervalle stehen in der Tabellenansicht.",
+ ref:"Referenz",vsSmall:"gegenüber kleinem Lieferanten",vsCG:"gegenüber Konsumgütern",vsS1:"gegenüber Schweregrad 1",vsT1:"gegenüber Ebene 1",
+ g3t:"Effekt des Ersatzlieferanten",g3s:"Rohe Mediane und der Effekt bei konstant gehaltener Größe, Branche, Art, Schweregrad, Ebene und Region",
+ mFull:"Vollständige Erholung",mPart:"Teilweise Erholung",mResp:"Reaktionszeit",mLoss:"Umsatzverlust",mImp:"Produktionsauswirkung",
+ withB:"Mit Ersatzlieferant",noB:"Ohne Ersatzlieferant",adj:"Bereinigter Effekt",ci:"95-%-Intervall",pts:"Pkt.",
+ g3h:"Lesehinweis: Der rohe Verlust wirkt mit Ersatzlieferant nur deshalb höher, weil 70 % der großen Lieferanten einen haben. Nach der Bereinigung ist der Verlusteffekt null, während die Erholung etwa 28 % kürzer ist.",
+ g3b:"Median der Tage bis zur vollständigen Erholung nach Lieferantengröße",covS:"Abdeckung durch Ersatzlieferanten nach Größe",
+ g4t:"Welche Reaktionsstrategie erholt am schnellsten?",g4s:"Zusätzliche Erholungszeit gegenüber dem alternativen Lieferanten nach Bereinigung (95-%-Intervall in der Tabellenansicht)",g4f:"Vollständige Erholung",g4p:"Teilweise Erholung",
+ g4h:"Lesehinweis: Die Kundenverzögerung ist am langsamsten. Die kombinierte Strategie sieht unbereinigt nur deshalb am schlechtesten aus, weil sie bei schweren Ereignissen eingesetzt wird.",g4m:"Median der vollständigen Erholung, unbereinigt (Tage)",
+ g5t:"Spielt die Reaktionsgeschwindigkeit eine Rolle?",g5s:"Durchschnittliche Tage bis zur vollständigen Erholung nach Tagen bis zur Reaktion (unbereinigt)",
+ g5h:"Lesehinweis: Der Anstieg erklärt sich dadurch, wer einen Ersatzlieferanten hat, siehe unter jedem Balken. Nach der Bereinigung beträgt der Effekt eines zusätzlichen Tages ",g5trunc:(a,b)=>`Vorsicht: Werden die 5.722 Datensätze verworfen, bei denen die Reaktion länger dauerte als die teilweise Erholung, wird der Zusammenhang überzeichnet (Rangkorrelation von ${a} auf ${b}). Das ist ein Auswahlartefakt, deshalb bleiben diese Datensätze erhalten.`,
+ g6t:"Was löst einen dauerhaften Lieferantenwechsel aus?",g6s:"Anteil der Vorfälle, die mit einem dauerhaften Wechsel enden",byS:"Nach Schweregrad",byB:"Nach Ersatzlieferant",byR:"Nach Tagen bis zur vollständigen Erholung (Quartile)",or:"Odds Ratios (bereinigt)",
+ g6h:"Lesehinweis: Schweregrad 4 oder 5 verdreifacht die Chancen grob, ein Ersatzlieferant halbiert sie. Branche, Größe, Art und Reaktionsstrategie zeigen keinen klaren Effekt. Ein Modell dieser Faktoren ordnet Vorfälle nur mäßig (AUC ",
+ g7t:"Wo konzentriert sich das Risiko?",g7s:"Anteil am gesamten Umsatzverlust nach Branche und Störungsart (gefiltert)",g7l:"Überrepräsentation unter den teuersten 10 % der Vorfälle",g7a:"Alle Vorfälle",g7b:"Teuerste 10 %",
+ g7h:"Lesehinweis: Große Lieferanten und die Luft- und Raumfahrt sind unter den teuersten Vorfällen überrepräsentiert.",
+ g8t:"Lassen sich Erholung und Verlust vorhersagen?",g8s:"Gradient Boosting auf einer zurückgehaltenen Testmenge von 20 %",
+ mR2:"Erholungsmodell, bei Ereignisbeginn bekannt",mR2s:(r,m,b)=>`R² ${r} (logarithmische Skala); Fehler ${m} Tage gegenüber ${b} bei einer Median-Schätzung`,
+ mR3:"Mit Reaktionsdetails",mR3s:r=>`R² ${r}: Die Reaktion trägt kaum etwas bei`,
+ mL:"Verlustmodell",mLs:(r,m,b)=>`R² ${r} (logarithmische Skala); Fehler ${m} gegenüber ${b} bei einer Median-Schätzung`,
+ mP:"Dauerhafter Wechsel",mPs:(a,b)=>`AUC ${a} vor dem Ereignis, ${b} mit den Erholungstagen`,
+ g9t:"Segmente",g9s:"Branche × Lieferantengröße × Störungsart (gefiltert). Klicken Sie auf eine Überschrift zum Sortieren.",
+ cN:"Vorfälle",cTot:"Gesamtverlust",cAvg:"Durchschnittsverlust",cFull:"Ø Erholung",cPerm:"Dauerh. Wechsel",cShare:"Anteil am Verlust",cInd:"Branche",cSize:"Größe",cType:"Art",showAll:n=>`Alle ${n} anzeigen`,showLess:"Weniger anzeigen",
+ g10t:"Datenprüfungen und Grenzen",
+ q1:(n)=>`${n} Datensätze, 15 Spalten, keine fehlenden Werte oder Duplikate. Es wurde nichts entfernt.`,
+ q2:n=>`${n} Datensätze liegen genau an der Untergrenze von 10.000 $ Verlust; ohne sie bleiben die Ergebnisse unverändert.`,
+ q3:n=>`${n} Datensätze zeigen eine Reaktionszeit, die länger ist als die teilweise Erholung. Beibehalten und markiert.`,
+ q4:"Die Verluste sind stark schief verteilt (Schiefe 10,3), daher werden Mediane und logarithmische Skalen verwendet.",
+ q5:"Die Datensätze enthalten keine Datumsangaben: Trend- oder Saisonanalysen sind nicht möglich.",
+ q6:"Die Daten sind Beobachtungsdaten. Bereinigte Effekte sind Zusammenhänge nach Kontrolle der genannten Faktoren, keine bewiesenen Ursachen.",
+ q7:"Kundenverzögerung und Sicherheitsbestand werden bei Schweregrad 5 fast nie eingesetzt, daher beruht ihr Vergleich dort auf wenigen Fällen.",
+ q8:"Die Struktur ist ungewöhnlich regelmäßig (die Region hat überhaupt keinen Effekt), was auf simulierte oder standardisierte Daten hindeutet. Betrachten Sie die Zahlen als Übung, nicht als Beleg über reale Unternehmen.",
+ foot:"Alle Zahlen werden in einem einzigen Skript aus der Quelldatei berechnet; die vier Sprachen und alle Diagramme teilen dieselben Zahlen."
+}
+};
 
 /* ---------- state ---------- */
 const S={lang:"en",view:"executive",sel:DIMS.map((_,i)=>new Set(LAB[CUBE.dims[i]].map((_,j)=>j))),sort:{k:"loss",dir:-1},all:false};
@@ -453,14 +536,14 @@ const nfc={};
 function nf(v,d=0){const k=S.lang+d;if(!nfc[k])nfc[k]=new Intl.NumberFormat(LOC[S.lang],{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:"always"});return nfc[k].format(v)}
 const ltr=s=>S.lang==="ar"?"⁦"+s+"⁩":s;
 const NB=" ";
-function pc(x,d=0){return ltr(nf(x*100,d)+(S.lang==="es"?NB:"")+"%")}
-function spc(x,d=0){return ltr((x<0?"−":"+")+nf(Math.abs(x*100),d)+(S.lang==="es"?NB:"")+"%")}
+function pc(x,d=0){return ltr(nf(x*100,d)+(S.lang==="es"||S.lang==="de"?NB:"")+"%")}
+function spc(x,d=0){return ltr((x<0?"−":"+")+nf(Math.abs(x*100),d)+(S.lang==="es"||S.lang==="de"?NB:"")+"%")}
 function mult(x,d=1){return ltr(nf(x,d)+"×")}
-const MU={en:{b:"B",m:"M",k:"K",f:(s,u)=>"$"+s+u},es:{b:" mil M",m:" M",k:" mil",f:(s,u)=>s+u+NB+"US$"},ar:{b:" مليار",m:" مليون",k:" ألف",f:(s,u)=>s+u+" دولار"}};
+const MU={en:{b:"B",m:"M",k:"K",f:(s,u)=>"$"+s+u},es:{b:" mil M",m:" M",k:" mil",f:(s,u)=>s+u+NB+"US$"},de:{b:NB+"Mrd.",m:NB+"Mio.",k:NB+"Tsd.",f:(s,u)=>s+u+NB+"$"},ar:{b:" مليار",m:" مليون",k:" ألف",f:(s,u)=>s+u+" دولار"}};
 function money(v,d=1){const a=Math.abs(v),U=MU[S.lang];let n=v,u="";
  if(a>=1e9){n=v/1e9;u=U.b}else if(a>=1e6){n=v/1e6;u=U.m}else if(a>=1e3){n=v/1e3;u=U.k}
  const dd=u?(Math.abs(n)>=100?0:d):0;return U.f(nf(n,dd),u)}
-function dayw(v){if(S.lang==="en")return "days";if(S.lang==="es")return "días";
+function dayw(v){if(S.lang==="en")return "days";if(S.lang==="es")return "días";if(S.lang==="de")return Math.abs(v-1)<1e-9?"Tag":"Tage";
  const r=Math.round(v);if(Math.abs(v-1)<1e-9)return "يوم";return (r>=3&&r<=10)?"أيام":"يومًا"}
 function dd(v,d=0){return nf(v,d)+" "+dayw(v)}
 function lab(dim,idx){const raw=LAB[CUBE.dims[DIMS.indexOf(dim)]][idx];

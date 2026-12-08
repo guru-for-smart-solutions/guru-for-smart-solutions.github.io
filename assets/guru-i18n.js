@@ -34,7 +34,7 @@
       var hash = hashAt === -1 ? '' : href.slice(hashAt);
       if (!/\.html?(\?|$)/i.test(path)) continue;
       path = path.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '');
-      var l2 = (lang === 'de' && /(^|\/)(dashboard|report)\.html/i.test(path)) ? 'en' : lang;
+      var l2 = lang;
       a.setAttribute('href', path + (path.indexOf('?') === -1 ? '?' : '&') + 'lang=' + l2 + hash);
     }
   }

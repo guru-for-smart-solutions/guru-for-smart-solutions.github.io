@@ -4,7 +4,7 @@
   'use strict';
   var T = {
     ar: {
-      desc: 'أدوات جاهزة وخدمات أتمتة وتحليل بيانات ومواقع إلكترونية، من مهندسين يبنون كل شيء بعناية.',
+      addr: 'جمهورية مصر العربية - الإسكندرية - سموحة - برج آمون', desc: 'أدوات جاهزة وخدمات أتمتة وتحليل بيانات ومواقع إلكترونية، من مهندسين يبنون كل شيء بعناية.',
       talk: 'تواصل معنا', via: 'عبر واتساب أو البريد الإلكتروني', wa: 'واتساب', mail: 'البريد الإلكتروني',
       hProd: 'المنتجات والخدمات', aut: 'الأتمتة', data: 'تحليل البيانات', web: 'المواقع الإلكترونية', soon: 'قريبًا',
       hCo: 'الشركة', home: 'الرئيسية', rev: 'آراء العملاء', work: 'نماذج من أعمالنا',
@@ -13,7 +13,7 @@
       rights: 'جميع الحقوق محفوظة', lang: 'اللغة', top: 'العودة للأعلى', nav: 'روابط التذييل', langAria: 'اختيار اللغة'
     },
     en: {
-      desc: 'Ready-made tools, automation, data analytics and websites, from engineers who build everything with care.',
+      addr: 'Amoun Tower, Smouha, Alexandria, Egypt', desc: 'Ready-made tools, automation, data analytics and websites, from engineers who build everything with care.',
       talk: 'Contact us', via: 'Via WhatsApp or email', wa: 'WhatsApp', mail: 'Email',
       hProd: 'Products & services', aut: 'Automation', data: 'Data Analytics', web: 'Websites', soon: 'Soon',
       hCo: 'Company', home: 'Home', rev: 'Customer reviews', work: 'Our work',
@@ -22,7 +22,7 @@
       rights: 'All rights reserved', lang: 'Language', top: 'Back to top', nav: 'Footer links', langAria: 'Choose language'
     },
     es: {
-      desc: 'Herramientas listas, automatización, análisis de datos y sitios web, de ingenieros que construyen todo con cuidado.',
+      addr: 'Torre Amoun, Smouha, Alejandría, Egipto', desc: 'Herramientas listas, automatización, análisis de datos y sitios web, de ingenieros que construyen todo con cuidado.',
       talk: 'Contáctanos', via: 'Por WhatsApp o correo', wa: 'WhatsApp', mail: 'Correo electrónico',
       hProd: 'Productos y servicios', aut: 'Automatización', data: 'Análisis de datos', web: 'Sitios web', soon: 'Pronto',
       hCo: 'Empresa', home: 'Inicio', rev: 'Opiniones de clientes', work: 'Nuestros trabajos',
@@ -31,7 +31,7 @@
       rights: 'Todos los derechos reservados', lang: 'Idioma', top: 'Volver arriba', nav: 'Enlaces del pie de página', langAria: 'Elegir idioma'
     },
     de: {
-      desc: 'Fertige Tools, Automatisierung, Datenanalyse und Websites von Ingenieuren, die alles mit Sorgfalt bauen.',
+      addr: 'Amoun-Turm, Smouha, Alexandria, Ägypten', desc: 'Fertige Tools, Automatisierung, Datenanalyse und Websites von Ingenieuren, die alles mit Sorgfalt bauen.',
       talk: 'Kontakt aufnehmen', via: 'Per WhatsApp oder E-Mail', wa: 'WhatsApp', mail: 'E-Mail',
       hProd: 'Produkte & Services', aut: 'Automatisierung', data: 'Datenanalyse', web: 'Websites', soon: 'Bald',
       hCo: 'Unternehmen', home: 'Startseite', rev: 'Kundenstimmen', work: 'Unsere Arbeiten',

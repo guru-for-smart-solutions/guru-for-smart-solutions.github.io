@@ -7,7 +7,7 @@
 /* Guru site bridge (early): follow the site's language/theme. */
 try{var _q=location.search,_t=(/[?&]theme=(dark|light)/.exec(_q)||[])[1];
   if(_t)document.documentElement.setAttribute("data-theme",_t);
-  if(!/[?&]lang=(ar|en|es)/.test(_q)){var _g=localStorage.getItem("guru-lang");if(_g==="ar"||_g==="en"||_g==="es")localStorage.setItem("scr-lang",_g)}
+  if(!/[?&]lang=(ar|en|es|de)/.test(_q)){var _g=localStorage.getItem("guru-lang");if(_g==="ar"||_g==="en"||_g==="es"||_g==="de")localStorage.setItem("scr-lang",_g)}
 }catch(_e){}
 </script>
 <script src="../assets/guru-theme.js?v=2"></script>
@@ -126,6 +126,7 @@ p{margin:0 0 12px;max-width:72ch}
 .col .cv{font-size:13px;font-weight:600;margin-bottom:5px;direction:ltr;unicode-bidi:isolate}
 .collab{display:flex;gap:clamp(8px,3vw,22px);padding:6px 4px 0}
 .collab div{flex:1;max-width:90px;margin-inline:auto;text-align:center;font-size:13px;color:var(--ink-2)}
+@media (max-width:520px){.collab .sw{display:none}.collab div{font-size:14px;font-weight:600}}
 .svgwrap{direction:ltr}
 svg text{font-family:var(--font);fill:var(--ink-2);font-size:11px}
 svg .grid{stroke:var(--line);stroke-width:1}
@@ -175,7 +176,7 @@ footer p{max-width:none}
   <div class="brand"><a id="homeLink" href="../index.html"></a></div>
   <div class="tools">
     <div class="seg" role="group" aria-label="Language">
-      <button data-l="ar" lang="ar">العربية</button><button data-l="en" lang="en">English</button><button data-l="es" lang="es">Español</button>
+      <button data-l="ar" lang="ar">العربية</button><button data-l="en" lang="en">English</button><button data-l="es" lang="es">Español</button><button data-l="de" lang="de">Deutsch</button>
     </div>
     <button class="ibtn" id="themeBtn" type="button"></button>
     <button class="ibtn" id="printBtn" type="button"></button>
@@ -415,14 +416,89 @@ es:{
    "<b>Calidad de los datos.</b> No hay valores faltantes, filas ni identificadores duplicados, y las etiquetas son coherentes. No se eliminó nada. Se marcaron y conservaron: 738 incidentes con una pérdida exactamente en el mínimo de 10.000 USD, 8 incidentes con un impacto del 100 % en la producción, 5.722 incidentes cuyo tiempo de respuesta supera el de recuperación parcial y 10.620 valores atípicos estadísticos en la pérdida, que son reales. Las pruebas de sensibilidad sin el primer y el tercer grupo no alteran las conclusiones."],
   rg:["<b>Ajustado</b> significa tras mantener constantes los demás factores: la comparación justa.","<b>Grupo de referencia:</b> cada multiplicador es relativo a un grupo (pequeño, bienes de consumo, severidad 1, proveedor alternativo).","<b>IC del 95 % (intervalo de confianza):</b> si incluye el cero (o el 1 en las razones), el efecto no se distingue de la ausencia de efecto."]},
  ft:"Elaborado a partir del archivo supply_chain_disruption_recovery.csv (100.000 incidentes, 15 columnas). Datos observacionales; importes en dólares estadounidenses nominales. Formato numérico: coma decimal y punto como separador de millares; el signo de porcentaje se escribe separado por un espacio."
+},
+
+/* ------------------------------------------------------------------ GERMAN */
+de:{
+ dir:"ltr", lang:"de", title:"Erholung von Lieferkettenstörungen", doc:"Erholung von Lieferkettenstörungen: Strategiebericht",
+ home:"← Zurück zur Website", theme:"Design", print:"Drucken / PDF",
+ eyebrow:"Strategischer Analysebericht", h1:"Was die Kosten einer Lieferkettenstörung bestimmt und was die Erholung wirklich beschleunigt",
+ sub:"Eine Entscheidungsvorlage auf Basis von 100.000 Störungsvorfällen: woher die Verluste kommen, welche Maßnahmen das Ergebnis verbessern und wo zuerst investiert werden sollte.",
+ meta:["100.000 Vorfälle","15 Variablen","Beobachtungsdaten, nominale USD","November 2026"],
+ cta1:"Interaktives Dashboard öffnen", cta2:"Zu den Empfehlungen springen",
+ nav:["Zusammenfassung","Verlusttreiber","Ersatzlieferant","Reaktion","Lieferantenwechsel","Risikokonzentration","Empfehlungen","Grenzen","Nächste Schritte","Methode"],
+ sum:{h:"Zusammenfassung für die Geschäftsführung", bl:"Das Wichtigste in Kürze",
+  bt:"Wie viel eine Störung kostet, hängt davon ab, wer getroffen wird und wie stark. Wie lange die Erholung dauert, lässt sich durch zwei Dinge verkürzen, die das Unternehmen selbst in der Hand hat: einen Ersatzlieferanten und die richtige Reaktionsstrategie. Einen Tag schneller zu reagieren, ändert für sich genommen nichts Messbares.",
+  kpis:[{v:"252,3",u:"Mrd. USD",l:"Umsatz, der bei 100.000 Vorfällen verloren ging",hero:1},{v:"−28 %",u:"",l:"Zeit bis zur vollständigen Erholung, wenn ein Ersatzlieferant vorhanden ist (etwa 25 Tage)"},{v:"55 %",u:"",l:"Anteil am Gesamtverlust, den die teuersten 10 % der Vorfälle verursachen"},{v:"≈ 0",u:"",l:"Messbarer Effekt eines zusätzlichen Tages bis zur Reaktion auf die Erholung"}],
+  ah:"Unsere Empfehlung",
+  acts:["Die Lücke bei Ersatzlieferanten schließen, zuerst bei großen Lieferanten, die noch keinen haben, danach bei kleinen und mittleren.","Den alternativen Lieferanten zur Standardreaktion machen, sobald ein Ersatz vorhanden ist.","Den Schutz auf die teure Spitze konzentrieren: große Lieferanten aus Luft- und Raumfahrt und Pharma.","Schnellere Reaktion nicht als eigenständiges Ziel finanzieren; stattdessen in Strukturen investieren."],
+  tr:"Die Effekte von Ersatzlieferant und Strategie sind groß und robust. Die Daten sind jedoch Beobachtungsdaten, enthalten keine Datumsangaben und wirken ungewöhnlich regelmäßig. Prüfen Sie sie daher anhand der eigenen Unternehmensdaten, bevor Sie sich auf große Summen festlegen (siehe Grenzen)."},
+ loss:{h:"Der Verlust wird durch die Betroffenheit bestimmt, nicht durch die Reaktion",
+  lead:"Lieferantengröße, Branche und Schweregrad erklären zusammen etwa 60 % der Schwankung beim Umsatzverlust. Allein die Lieferantengröße trägt 32,0 Prozentpunkte bei.",
+  c1:"Wievielmal mehr verloren geht als in der Referenzgruppe (bereinigt)", g:["Lieferantengröße (gegenüber klein)","Branche (gegenüber Konsumgütern)","Schweregrad (gegenüber Schweregrad 1)"],
+  c2:"Eigenständiger Beitrag jedes Faktors zur erklärten Variation (Prozentpunkte)",
+  note:"Sobald Größe, Branche und Schweregrad bekannt sind, tragen Störungsart, Region, Ersatzlieferant und Reaktionsstrategie nichts mehr dazu bei, wie viel Geld verloren geht.",
+  src:"Quelle: Regression auf den logarithmierten Umsatzverlust, alle Faktoren konstant gehalten (R² = 0,60). Ein großer Lieferant verliert 11,66-mal so viel wie ein kleiner; ein Vorfall in der Luft- und Raumfahrt 6,14-mal so viel wie einer bei Konsumgütern; ein Vorfall mit Schweregrad 5 6,58-mal so viel wie mit Schweregrad 1."},
+ bk:{h:"Ein Ersatzlieferant verkürzt die Erholung um 28 %, senkt aber den Verlust nicht",
+  lead:"Bei vergleichbaren Vorfällen erreichen jene mit Ersatzlieferant die vollständige Erholung 28,1 % früher (95-%-Konfidenzintervall: 28,6 % bis 27,6 %), etwa 25 Tage pro Vorfall.",
+  c1:"Median der Tage bis zur vollständigen Erholung, nach Lieferantengröße", w:"Mit Ersatzlieferant", wo:"Ohne Ersatzlieferant",
+  th0:"Bereinigter Effekt eines Ersatzlieferanten (gleiche Größe, Branche, Schweregrad, Ebene und Art)",
+  th:["Ergebnis","Effekt eines Ersatzlieferanten","95-%-KI"],
+  rows:[["Zeit bis zur vollständigen Erholung","−28,1 %","−28,6 % bis −27,6 %"],["Zeit bis zur teilweisen Erholung","−18,8 %","−19,6 % bis −17,9 %"],["Zeit bis zum Reaktionsbeginn","−43,3 %","−44,0 % bis −42,7 %"],["Umsatzverlust","−0,1 % (kein messbarer Effekt)","−1,4 % bis +1,2 %"],["Produktionsauswirkung","0,0 Punkte","−0,13 bis +0,13 Punkte"]],
+  trap:"Eine Falle in den Rohzahlen",
+  trapt:"Der rohe Durchschnittsverlust ist mit Ersatzlieferant höher (2,85 Mio. USD gegenüber 2,11 Mio.), was nahelegen würde, dass Ersatzlieferanten schaden. Die Ursache ist die Zusammensetzung: Große Lieferanten verlieren bei jedem Vorfall weit mehr und haben viel häufiger einen Ersatz (69,6 % der großen, 54,7 % der mittleren und 45,2 % der kleinen Lieferanten). Wird Gleiches mit Gleichem verglichen, ist der Effekt auf den Verlust null.",
+  ins:"Ein Ersatzlieferant verkürzt die Zeit danach; den Schaden verringert er nicht, der steht bereits dadurch fest, wer getroffen wird und wie stark. Der Erholungsgewinn ist bei jeder Lieferantengröße gleich."},
+ rs:{h:"Die Strategie zählt; Geschwindigkeit allein nicht",
+  lead:"Der alternative Lieferant ist die schnellste Strategie, die Kundenverzögerung die langsamste. Keine Strategie verändert den Umsatzverlust messbar.",
+  c1:"Zusätzliche Erholungszeit gegenüber dem alternativen Lieferanten (bereinigt)", f:"Vollständige Erholung", p:"Teilweise Erholung",
+  s:["Sicherheitsbestand","Kombinierte Strategie","Produktionsumleitung","Kundenverzögerung"],
+  h2:"Spielt die Reaktionsgeschwindigkeit eine Rolle?",
+  t1:"In den Rohdaten sehen langsame Reaktionen schlechter aus: Die vollständige Erholung dauert im Schnitt 69,3 Tage, wenn die Reaktion nach 1 Tag beginnt, und 101,3 Tage, wenn sie 15 Tage oder länger braucht. Doch je langsamer die Reaktion, desto seltener gibt es einen Ersatzlieferanten (68 % der Fälle bei 1 Tag, 11 % bei 15 Tagen oder mehr). Der fehlende Ersatz verlängert die Erholung, nicht die Verzögerung.",
+  t2:"Nach der Bereinigung verändert jeder zusätzliche Tag bis zur Reaktion die vollständige Erholung um −0,005 % (95-%-KI: −0,083 % bis +0,074 %): statistisch null.",
+  note:"Die Reaktionszeit ist in den Daten möglicherweise uneinheitlich definiert (bei 5.722 Vorfällen ist die gemeldete Reaktionszeit länger als die teilweise Erholung). Diese Schlussfolgerung ist mit Vorsicht zu behandeln; selbst im ungünstigsten Test bleibt der Effekt unter 1 % pro Tag.",
+  nb:"Die kombinierte Strategie sieht in den rohen Durchschnitten nur deshalb am schlechtesten aus, weil sie bei den schwersten Vorfällen eingesetzt wird (35,2 % der Fälle mit Schweregrad 5 gegenüber 5,1 % bei Schweregrad 1)."},
+ ch:{h:"Schweregrad und Dauer der Erholung lösen dauerhafte Lieferantenwechsel aus",
+  lead:"23,9 % der Vorfälle endeten damit, dass der Lieferant dauerhaft ersetzt wurde. Die Rate steigt von 16,4 % bei Schweregrad 1 auf 40,8 % bei Schweregrad 5.",
+  c1:"Anteil der Vorfälle mit dauerhaftem Lieferantenwechsel, nach Schweregrad", sev:"Schweregrad",
+  b:["Ein Ersatzlieferant senkt die Chancen auf einen dauerhaften Wechsel fast um die Hälfte (Odds Ratio 0,52): 18,6 % mit Ersatz gegenüber 30,5 % ohne.","Jede zusätzlichen 30 Tage Erholung erhöhen die Chancen um 8,2 %, ein Ersatzlieferant senkt sie also auch indirekt, indem er die Erholung verkürzt.","Die Rate springt zwischen Schweregrad 3 und 4 (23,2 % auf 39,6 %) und flacht danach ab.","Er ist schwer vorherzusehen: Ein Modell erreicht nur eine AUC von 0,66 (0,5 entspricht einem Münzwurf), die Entscheidung hängt also von Faktoren ab, die in den Daten fehlen, etwa Verträge und Wechselkosten."]},
+ rk:{h:"Das Risiko konzentriert sich auf wenige große Vorfälle",
+  lead:"Die teuersten 10 % der Vorfälle verursachen 55,2 % des Verlusts, und 27,0 % der Vorfälle machen 80 % davon aus (Gini-Koeffizient = 0,69).",
+  c1:"Kumulierter Anteil am Gesamtverlust", xl:"Anteil der Vorfälle, vom teuersten zum günstigsten", yl:"Anteil am Gesamtverlust",
+  p1:"Obere 10 % der Vorfälle: 55,2 % des Verlusts", p2:"27,0 % der Vorfälle: 80 % des Verlusts", eq:"Gleichverteilung",
+  th:["Gruppe","Anteil an allen Vorfällen","Anteil an den teuersten 10 %","Anteil an den teuersten 1 %"],
+  rows:[["Große Lieferanten","25,0 %","77,1 %","92,7 %"],["Mittlere Lieferanten","45,2 %","22,2 %","7,3 %"],["Kleine Lieferanten","29,9 %","0,8 %","0,0 %"],["Luft- und Raumfahrt","10,1 %","26,3 %","47,8 %"],["Pharma","15,0 %","24,1 %","25,5 %"],["Automobil","24,9 %","24,5 %","16,4 %"],["Elektronik","29,8 %","20,8 %","9,5 %"],["Konsumgüter","20,2 %","4,3 %","0,8 %"]],
+  note:"Große Lieferanten aus Luft- und Raumfahrt und Pharma machen 6,3 % der Vorfälle aus, aber 28,5 % des Gesamtverlusts. Segmente der Luft- und Raumfahrt sind teuer, weil jeder Vorfall sehr kostspielig ist; das Segment Hafenstau im Automobilbereich ist teuer, weil es so häufig vorkommt.",
+  pr:"Lassen sich Ergebnisse vorhersagen?",
+  prt:"Modelle, die mit 80 % der Vorfälle trainiert und an den übrigen 20 % getestet wurden, senken den typischen Fehler bei der Erholungszeit um etwa 24 % (30,8 Tage gegenüber 40,7 bei einer naiven Schätzung) und beim Umsatzverlust um 28 % (1,59 Mio. USD gegenüber 2,21 Mio.). Sie eignen sich zum Ordnen und Planen, nicht zur Prognose eines einzelnen Vorfalls."},
+ rc:{h:"Empfehlungen",
+  lead:"Geordnet nach erwarteter Wirkung im Verhältnis zum Aufwand. Die Stärke zeigt, wie fest die Daten jede Empfehlung stützen.",
+  th:["Nr.","Empfehlung","Evidenz","Stärke","Aufwand"],
+  rows:[
+   ["Die Lücke bei Ersatzlieferanten schließen, beginnend mit den 30,4 % der großen Lieferanten, die keinen haben, danach kleine (45,2 % abgedeckt) und mittlere (54,7 %) Lieferanten.","Vollständige Erholung 28,1 % schneller (etwa 25 Tage); Chancen auf einen dauerhaften Lieferantenwechsel fast halbiert (0,52); Reaktion beginnt 43,3 % früher.","Hoch","Hoch"],
+   ["Den alternativen Lieferanten zur Standardreaktion machen, sobald ein Ersatz vorhanden ist; die Kundenverzögerung nur einsetzen, wenn nichts Besseres verfügbar ist.","Die Kundenverzögerung verlängert die vollständige Erholung um 28,8 % und die teilweise um 84,6 %.","Hoch für die Erholungszeit; kein Effekt auf den Verlust","Niedrig"],
+   ["Den Schutz auf die teure Spitze konzentrieren: große Lieferanten aus Luft- und Raumfahrt und Pharma sowie die fünf teuersten Segmente.","6,3 % der Vorfälle, 28,5 % des Verlusts; große Lieferanten stellen 92,7 % der teuersten 1 %.","Hoch","Mittel"],
+   ["Eine Eskalationsregel für Vorfälle mit Schweregrad 4 und 5 und für Erholungen über 60 Tage festlegen: den Lieferanten prüfen und die Alternative früh vorbereiten.","Der dauerhafte Wechsel erreicht bei Schweregrad 4 und 5 39,6 % bis 40,8 % und bei einer Erholung über 61 Tage 29,6 % bis 34,1 %.","Mittel","Niedrig"],
+   ["Schnellere Reaktion nicht als eigenständiges Ziel finanzieren; als gute Praxis betrachten, nicht als Hebel.","Der Effekt der Reaktionszeit auf die Erholung ist statistisch null (−0,005 % pro Tag).","Mittel","—"],
+   ["Die Datenerfassung verbessern: Datumsangaben, die Kosten jeder Maßnahme und genaue Definitionen von Reaktionszeit und Ersatzlieferant-Status zum Zeitpunkt des Ereignisses.","Siehe Grenzen.","—","Niedrig"]],
+  nt:"Was Sie nicht tun sollten",
+  nb:["Nicht nach Region oder Störungsart priorisieren; beide haben keine Erklärungskraft, sobald Größe, Branche und Schweregrad bekannt sind.","Nicht erwarten, dass ein Ersatzlieferant den Umsatzverlust bei einem einzelnen Ereignis senkt. Sein Wert liegt in schnellerer Erholung und einer stabileren Lieferantenbeziehung; wägen Sie die Kosten der Abdeckung gegen diese Vorteile ab.","Rohe Strategie-Durchschnitte nicht als Rangfolge lesen."]},
+ lm:{h:"Grenzen und wie weit man dem Ergebnis trauen kann",
+  b:["<b>Zusammenhang, kein Beweis für Ursachen.</b> Die Daten sind Beobachtungsdaten. Bereinigte Effekte sind der beste Vergleich, den die Daten erlauben, kein Experiment.","<b>Die Daten wirken ungewöhnlich regelmäßig.</b> Die Lieferantenregion hat auf nichts einen Effekt, und jede Branche hat nahezu dieselbe durchschnittliche Erholungszeit (75,6 bis 76,3 Tage). Die Datei könnte simuliert sein; prüfen Sie sie vor größeren Entscheidungen anhand der eigenen Unternehmensdaten.","<b>Keine Datumsangaben.</b> Trends, Saisonalität und die Frage, ob vor dem Ereignis ein Ersatzlieferant bestand, lassen sich nicht prüfen.","<b>Uneindeutige Reaktionszeit.</b> Bei 5.722 Vorfällen (5,7 %) übersteigt sie die Zeit bis zur teilweisen Erholung. In beiden Fällen bleibt ihr Effekt unter 1 % pro Tag.","<b>Signifikanz ist nicht Bedeutung.</b> Bei 100.000 Vorfällen wirken selbst winzige Effekte statistisch signifikant; beurteilen Sie nach der Effektgröße.","<b>Begrenzte Vorhersagbarkeit.</b> Die Modelle erklären 46 % der Variation der Erholungszeit und 60 % beim Verlust; ein großer Teil bleibt unerklärt."]},
+ nx:{h:"Nächste Schritte", th:["Wann","Schritt","Zweck"],
+  rows:[["Erste 30 Tage","Die Definitionen mit dem Dateninhaber klären: Reaktionszeit, die Skala des Schweregrads und ob vor dem Ereignis ein Ersatzlieferant bestand.","Die wichtigsten Unklarheiten beseitigen."],["Erste 30 Tage","Diese Analyse mit den eigenen Unternehmensdaten wiederholen, einschließlich Datumsangaben.","Bestätigen, dass die Zahlen auch außerhalb dieser Datei gelten."],["1 bis 3 Monate","Ein Kosten-Nutzen-Modell für Ersatzlieferanten aufbauen: Kosten der Qualifizierung gegenüber etwa 25 eingesparten Erholungstagen und einer geringeren Wahrscheinlichkeit eines erzwungenen Lieferantenwechsels.","Entscheiden, wo sich die Abdeckung zuerst lohnt."],["3 bis 6 Monate","Die Abdeckung mit Ersatzlieferanten schrittweise ausrollen und mit noch nicht abgedeckten Lieferanten vergleichen.","Aus einem Zusammenhang einen gemessenen Effekt machen."],["Laufend","Das Dashboard monatlich aktualisieren und Abdeckung durch Ersatzlieferanten, Erholungszeit je Strategie und Verlustkonzentration verfolgen.","Die Evidenz aktuell halten."]]},
+ mt:{h:"Methode und Datenqualität",
+  p:["Jede Zahl in diesem Bericht und im interaktiven Dashboard stammt aus einem einzigen Analyseskript, das auf derselben bereinigten Datei läuft, sodass die Zahlen überall übereinstimmen. Umsatzverlust und Erholungstage wurden auf logarithmischer Skala analysiert, da die Verluste stark rechtsschief sind (Mittelwert 2,52 Mio. USD gegenüber einem Median von 0,88 Mio. USD). Effekte wurden mit multipler Regression und robusten Standardfehlern geschätzt, Chancen mit logistischer Regression, die Konzentration mit Pareto-Kurve, Gini-Koeffizient und Lift sowie die Vorhersagbarkeit mit Gradient-Boosting-Bäumen, die an 20 % zurückgehaltener Vorfälle getestet wurden.",
+   "<b>Datenqualität.</b> Keine fehlenden Werte, keine doppelten Zeilen oder Kennungen, einheitliche Bezeichnungen. Es wurde nichts entfernt. Markiert und beibehalten: 738 Vorfälle mit einem Verlust genau an der Untergrenze von 10.000 USD, 8 Vorfälle mit 100 % Produktionsauswirkung, 5.722 Vorfälle, deren Reaktionszeit die Zeit bis zur teilweisen Erholung übersteigt, und 10.620 statistische Ausreißer beim Verlust, die real sind. Sensitivitätstests ohne die erste und die dritte Gruppe lassen die Schlussfolgerungen unverändert."],
+  rg:["<b>Bereinigt</b> bedeutet nach Konstanthaltung der übrigen Faktoren: der faire Vergleich.","<b>Referenzgruppe:</b> Jeder Multiplikator bezieht sich auf eine Gruppe (klein, Konsumgüter, Schweregrad 1, alternativer Lieferant).","<b>95-%-KI (Konfidenzintervall):</b> Schließt es null ein (bei Verhältnissen 1), ist der Effekt nicht von keinem Effekt zu unterscheiden."]},
+ ft:"Erstellt aus der Datei supply_chain_disruption_recovery.csv (100.000 Vorfälle, 15 Spalten). Beobachtungsdaten; Beträge in nominalen US-Dollar. Zahlenformat: Komma als Dezimaltrennzeichen, Punkt als Tausendertrennzeichen."
 }
 };
 
 /* ---------------- helpers ---------------- */
 var $ = function(s,r){return (r||document).querySelector(s)};
 var LANG = "en";
-function nf(x,d){var s=Number(x).toFixed(d==null?1:d); if(LANG==="es") s=s.replace(".",","); return s}
-function pct(x,d){var s=nf(x,d); return s+(LANG==="es"?" %":"%")}
+function nf(x,d){var s=Number(x).toFixed(d==null?1:d); if(LANG==="es"||LANG==="de") s=s.replace(".",","); return s}
+function pct(x,d){var s=nf(x,d); return s+((LANG==="es"||LANG==="de")?" %":"%")}
 function esc(s){return String(s)}
 function iso(html){ // isolate numbers so RTL text never reorders signs/percent
   if(LANG!=="ar") return html;
@@ -440,9 +516,9 @@ function barRows(items,max,cls){
 function mult(v){return nf(v,2)+"×"}
 function chartLoss(t){
   var A=[[11.66,"Large"],[3.31,"Medium"]];
-  var sz=LANG==="ar"?["كبير","متوسط"]:LANG==="es"?["Grande","Mediano"]:["Large","Medium"];
-  var ind=LANG==="ar"?["الطيران والفضاء","الأدوية","السيارات","الإلكترونيات"]:LANG==="es"?["Aeroespacial","Farmacéutico","Automoción","Electrónica"]:["Aerospace","Pharmaceuticals","Automotive","Electronics"];
-  var sev=LANG==="ar"?["الشدّة 2","الشدّة 3","الشدّة 4","الشدّة 5"]:LANG==="es"?["Severidad 2","Severidad 3","Severidad 4","Severidad 5"]:["Severity 2","Severity 3","Severity 4","Severity 5"];
+  var sz=LANG==="ar"?["كبير","متوسط"]:LANG==="es"?["Grande","Mediano"]:LANG==="de"?["Groß","Mittel"]:["Large","Medium"];
+  var ind=LANG==="ar"?["الطيران والفضاء","الأدوية","السيارات","الإلكترونيات"]:LANG==="es"?["Aeroespacial","Farmacéutico","Automoción","Electrónica"]:LANG==="de"?["Luft- und Raumfahrt","Pharma","Automobil","Elektronik"]:["Aerospace","Pharmaceuticals","Automotive","Electronics"];
+  var sev=LANG==="ar"?["الشدّة 2","الشدّة 3","الشدّة 4","الشدّة 5"]:LANG==="es"?["Severidad 2","Severidad 3","Severidad 4","Severidad 5"]:LANG==="de"?["Schweregrad 2","Schweregrad 3","Schweregrad 4","Schweregrad 5"]:["Severity 2","Severity 3","Severity 4","Severity 5"];
   var G=[[sz,[11.66,3.31]],[ind,[6.14,3.62,2.47,1.87]],[sev,[2.39,3.90,5.22,6.58]]];
   var h='';
   G.forEach(function(g,i){
@@ -453,12 +529,13 @@ function chartLoss(t){
 function chartContrib(){
   var L=LANG==="ar"?["حجم المورّد","القطاع","الشدّة","مستوى المورّد","نوع التعطّل","منطقة المورّد","مورّد احتياطي","استراتيجية الاستجابة"]
        :LANG==="es"?["Tamaño del proveedor","Sector","Severidad","Nivel del proveedor","Tipo de interrupción","Región del proveedor","Proveedor de respaldo","Estrategia de respuesta"]
+       :LANG==="de"?["Lieferantengröße","Branche","Schweregrad","Lieferantenebene","Störungsart","Lieferantenregion","Ersatzlieferant","Reaktionsstrategie"]
        :["Supplier size","Industry","Severity","Supplier tier","Disruption type","Supplier region","Backup supplier","Response strategy"];
   var V=[32.0,11.3,10.6,1.9,0,0,0,0];
   return barRows(L.map(function(l,i){return {l:l,v:V[i],t:nf(V[i],1)}}),34);
 }
 function chartBackup(t){
-  var S=LANG==="ar"?["كبير","متوسط","صغير"]:LANG==="es"?["Grande","Mediano","Pequeño"]:["Large","Medium","Small"];
+  var S=LANG==="ar"?["كبير","متوسط","صغير"]:LANG==="es"?["Grande","Mediano","Pequeño"]:LANG==="de"?["Groß","Mittel","Klein"]:["Large","Medium","Small"];
   var W=[52,53,52], O=[74,74,73], h='<div class="legend"><span><i></i>'+t.w+'</span><span><i class="b2"></i>'+t.wo+'</span></div>';
   S.forEach(function(s,i){
     h+='<div class="row"><div class="lb">'+s+'</div><div class="pair">'
@@ -483,7 +560,7 @@ function chartSeverity(t){
     h+='<div class="col"><span class="cv">'+pct(v,1)+'</span><div class="bar2'+(i>=3?' hi':'')+'" style="height:'+(v/45*100)+'%" title="'+t.sev+' '+(i+1)+': '+pct(v,1)+'"></div></div>';
   });
   h+='</div><div class="collab">';
-  V.forEach(function(v,i){h+='<div>'+t.sev+' '+(i+1)+'</div>'});
+  V.forEach(function(v,i){h+='<div><span class="sw">'+t.sev+' </span>'+(i+1)+'</div>'});
   return h+'</div>';
 }
 function chartPareto(t){
@@ -492,7 +569,7 @@ function chartPareto(t){
   var d=PARETO.map(function(p,i){return (i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)}).join(' ');
   var area=d+' L'+X(1)+' '+Y(0)+' L'+X(0)+' '+Y(0)+' Z';
   var g='',k;
-  for(k=0;k<=5;k++){var v=k/5; g+='<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+nf(v*100,0)+(LANG==="es"?" %":"%")+'</text><text x="'+X(v)+'" y="'+(H-B+18)+'" text-anchor="middle">'+nf(v*100,0)+(LANG==="es"?" %":"%")+'</text>';}
+  for(k=0;k<=5;k++){var v=k/5; g+='<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+nf(v*100,0)+((LANG==="es"||LANG==="de")?" %":"%")+'</text><text x="'+X(v)+'" y="'+(H-B+18)+'" text-anchor="middle">'+nf(v*100,0)+((LANG==="es"||LANG==="de")?" %":"%")+'</text>';}
   var p1=[0.10,0.5516], p2=[0.27,0.80];
   return '<div class="svgwrap"><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+t.c1+'">'+g
    +'<line class="axis" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'"/>'
@@ -534,7 +611,7 @@ function render(){
    +'<div class="answer"><h3>'+s.bl+'</h3><p>'+I(s.bt)+'</p></div>'
    +'<div class="kpis">'+s.kpis.map(function(k){return '<div class="kpi'+(k.hero?' hero':'')+'"><span class="v">'+k.v+'</span>'+(k.u?'<span class="u">'+k.u+'</span>':'')+'<span class="l">'+I(k.l)+'</span></div>'}).join('')+'</div>'
    +'<h3>'+s.ah+'</h3><ol class="actions">'+s.acts.map(function(a,i){return '<li><span class="n">'+(i+1)+'</span><span>'+I(a)+'</span></li>'}).join('')+'</ol>'
-   +'<div class="ok"><b>'+(LANG==="ar"?"حدود الثقة":LANG==="es"?"Grado de confianza":"How far to trust this")+'</b>'+I(s.tr)+'</div></div></section>';
+   +'<div class="ok"><b>'+(LANG==="ar"?"حدود الثقة":LANG==="es"?"Grado de confianza":LANG==="de"?"Wie weit man trauen kann":"How far to trust this")+'</b>'+I(s.tr)+'</div></div></section>';
 
   // loss
   var l=t.loss;
@@ -611,7 +688,7 @@ function setLang(l,persist){
   if(persist){ try{localStorage.setItem('scr-lang',LANG)}catch(e){} try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])lang=[^&]*&?/,'$1').replace(/[?&]$/,'')+(location.hash||''))}catch(e){} }
 }
 function initLang(){
-  var q=(location.search.match(/[?&]lang=(ar|en|es)/)||[])[1], st=null;
+  var q=(location.search.match(/[?&]lang=(ar|en|es|de)/)||[])[1], st=null;
   try{st=localStorage.getItem('scr-lang')}catch(e){}
   var nav=(navigator.language||'en').slice(0,2);
   return q||(T[st]?st:null)||(T[nav]?nav:'en');

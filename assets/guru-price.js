@@ -1,4 +1,4 @@
-/* Guru prices: package prices in EUR, plus a currency picker that shows the same prices in any world currency.
+/* Guru prices: package prices in EUR, plus a currency picker that shows the same prices in USD, KWD, AED or EGP.
    - Prices live in this file only (MJ, DATA, WEB). Base currency is always EUR; other currencies are for display.
    - Exchange rates: free open endpoint of ExchangeRate-API (no key, updated once a day, needs a visible credit link).
      Rates are cached in the browser for 12 hours. If they cannot be loaded, prices simply stay in EUR.
@@ -12,8 +12,7 @@
   var FX_TTL = 12 * 3600 * 1000;
   var KEY_CUR = 'guru-cur', KEY_FX = 'guru-fx';
   var WA = 'https://wa.me/201023290481';
-  var PINNED = ['EUR', 'USD', 'CAD', 'AED', 'QAR', 'SAR', 'EGP'];
-  var SKIP = { XDR: 1 };
+  var CURRENCIES = ['EUR', 'USD', 'KWD', 'AED', 'EGP']; /* the only currencies offered */
 
   /* ---- the prices (EUR) ---- */
   var MJ = { m: 12, y: 104 };
@@ -157,7 +156,7 @@
   /* ---- state ---- */
   var cur = BASE, fx = null, fxState = 'idle', pending = null;
   var mjPer = 'm';
-  var pop = null, back = null, trigger = null, isOpen = false, query = '', openedAt = 0;
+  var pop = null, back = null, trigger = null, isOpen = false, openedAt = 0;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function lang() { var l = d.documentElement.lang; return TXT[l] ? l : 'ar'; }
@@ -194,7 +193,7 @@
         store(KEY_FX, JSON.stringify(fx)); fxState = 'ok';
       })
       .catch(function () { if (c) { fx = c; fxState = 'ok'; } else { fxState = 'error'; } })
-      .then(function () { w.clearTimeout(timer); pending = null; listCache = null; renderAll(); refreshPanel(); });
+      .then(function () { w.clearTimeout(timer); pending = null; renderAll(); refreshPanel(); });
     return pending;
   }
 
@@ -284,17 +283,9 @@
   }
 
   /* ---- picker panel ---- */
-  var listCache = null;
   function allCodes() {
-    var l = lang();
-    if (listCache && listCache.l === l) return listCache.items;
-    var items = Object.keys(fx.rates).filter(function (c) { return /^[A-Z]{3}$/.test(c) && !SKIP[c]; })
-      .map(function (c) { var n = cname(c); return { code: c, name: n, key: norm(n + ' ' + c) }; });
-    items.sort(function (a, b) { return a.name.localeCompare(b.name, l); });
-    listCache = { l: l, items: items };
-    return items;
+    return CURRENCIES.filter(function (c) { return rate(c); }).map(function (c) { return { code: c, name: cname(c) }; });
   }
-  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f]/g, ''); }
 
   function opt(it, sel) {
     return '<button type="button" class="gp-opt" role="option" data-code="' + it.code + '" aria-selected="' + (it.code === sel) + '">' +
@@ -305,15 +296,8 @@
     var t = T();
     if (fxState === 'loading' && !fx) return '<p class="gp-msg">' + esc(t.pLoad) + '</p>';
     if (!fx) return '<p class="gp-msg">' + esc(t.pErr) + '</p><button type="button" class="btn btn-ghost btn-sm gp-retry" data-gp-retry>' + esc(t.pRetry) + '</button>';
-    var items = allCodes(), sel = activeCur(), q = norm(query.trim());
-    if (q) {
-      var hit = items.filter(function (it) { return it.key.indexOf(q) !== -1; });
-      return hit.length ? hit.map(function (it) { return opt(it, sel); }).join('') : '<p class="gp-msg">' + esc(t.pNone) + '</p>';
-    }
-    var top = PINNED.map(function (c) { return items.filter(function (it) { return it.code === c; })[0]; }).filter(Boolean);
-    var rest = items.filter(function (it) { return PINNED.indexOf(it.code) === -1; });
-    return '<p class="gp-sec">' + esc(t.pTop) + '</p>' + top.map(function (it) { return opt(it, sel); }).join('') +
-      '<p class="gp-sec">' + esc(t.pAll) + '</p>' + rest.map(function (it) { return opt(it, sel); }).join('');
+    var sel = activeCur();
+    return allCodes().map(function (it) { return opt(it, sel); }).join('');
   }
 
   function buildPanel() {
@@ -323,9 +307,6 @@
     pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true');
     d.body.appendChild(back); d.body.appendChild(pop);
     back.addEventListener('click', function () { closePanel(true); });
-    pop.addEventListener('input', function (e) {
-      if (e.target && e.target.classList.contains('gp-q')) { query = e.target.value; var l = pop.querySelector('.gp-list'); if (l) { l.innerHTML = listHtml(); l.scrollTop = 0; } }
-    });
   }
 
   function panelHtml() {
@@ -335,16 +316,13 @@
       try { upd = new Date(fx.upd * 1000).toLocaleDateString(lang() === 'ar' ? 'ar-u-nu-latn' : lang(), { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { upd = ''; }
     }
     return '<div class="gp-pop-h"><b>' + esc(t.pTitle) + '</b><button type="button" class="gp-x" data-gp-close aria-label="' + esc(t.pClose) + '">' + ICON.close + '</button></div>' +
-      '<label class="gp-search">' + ICON.search + '<input class="gp-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(t.pSearch) + '" aria-label="' + esc(t.pSearch) + '" value="' + esc(query) + '"></label>' +
       '<div class="gp-list" role="listbox" aria-label="' + esc(t.pTitle) + '">' + listHtml() + '</div>' +
       '<p class="gp-foot">' + (upd ? esc(t.pUpd).replace('{d}', upd) + ' \u00b7 ' : '') + '<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" dir="ltr">Rates By Exchange Rate API</a></p>';
   }
 
   function refreshPanel() {
     if (!isOpen || !pop) return;
-    var q = pop.querySelector('.gp-q'), had = q && d.activeElement === q;
     pop.innerHTML = panelHtml();
-    if (had) { var nq = pop.querySelector('.gp-q'); if (nq) nq.focus({ preventScroll: true }); }
     place();
   }
 
@@ -367,7 +345,7 @@
   function openPanel(btn) {
     buildPanel();
     if (isOpen) closePanel(false);
-    trigger = btn; isOpen = true; query = ''; openedAt = Date.now();
+    trigger = btn; isOpen = true; openedAt = Date.now();
     btn.setAttribute('aria-expanded', 'true');
     pop.innerHTML = panelHtml();
     pop.hidden = false;
@@ -377,7 +355,7 @@
     place();
     w.requestAnimationFrame(function () { pop.classList.add('is-in'); if (mob) back.classList.add('is-in'); });
     loadFx(false).then(function () { refreshPanel(); });
-    if (!mob && !(w.matchMedia && w.matchMedia('(pointer:coarse)').matches)) { var q = pop.querySelector('.gp-q'); if (q) q.focus({ preventScroll: true }); }
+    if (!mob && !(w.matchMedia && w.matchMedia('(pointer:coarse)').matches)) { var s = pop.querySelector('.gp-opt[aria-selected="true"]'); if (s) s.focus({ preventScroll: true }); }
   }
 
   function closePanel(refocus) {
@@ -428,7 +406,7 @@
       e.preventDefault();
       var i = opts.indexOf(d.activeElement);
       if (e.key === 'ArrowDown') i = i < 0 ? 0 : Math.min(opts.length - 1, i + 1);
-      else if (i <= 0) { var q = pop.querySelector('.gp-q'); if (q) q.focus(); return; } else i -= 1;
+      else i = Math.max(0, i - 1);
       opts[i].focus(); opts[i].scrollIntoView({ block: 'nearest' });
     }
   });
@@ -449,10 +427,10 @@
 
   /* ---- start ---- */
   var saved = load(KEY_CUR);
-  if (saved && /^[A-Z]{3}$/.test(saved)) cur = saved;
+  if (saved && CURRENCIES.indexOf(saved) !== -1) cur = saved;
   var cached = readCache();
   if (cached) { fx = cached; fxState = 'ok'; }
   renderAll();
   if (cur !== BASE && (!cached || Date.now() - cached.t >= FX_TTL)) loadFx(false);
-  if (w.MutationObserver) new MutationObserver(function () { listCache = null; if (isOpen) closePanel(false); renderAll(); }).observe(d.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  if (w.MutationObserver) new MutationObserver(function () { if (isOpen) closePanel(false); renderAll(); }).observe(d.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })(window, document);

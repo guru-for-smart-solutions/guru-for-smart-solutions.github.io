@@ -9,7 +9,7 @@
       ctaContact:'تواصل معنا', back:'كل مشاريع تحليل البيانات',
       pTitle:'التعافي من اضطرابات سلاسل الإمداد',
       pLead:'تحليل 100,000 حادثة اضطراب في سلاسل الإمداد: الخسارة في الإيرادات بالدولار، وزمن التعافي بالأيام. لوحة تفاعلية بملخص تنفيذي وورقة عمل للمحلل.',
-      f1:'حادثة اضطراب محلَّلة', f2:'واجهتان: ملخص تنفيذي وورقة عمل المحلل', f3:'لغات: عربي · English · Español',
+      f1:'حادثة اضطراب محلَّلة', f2:'واجهتان: ملخص تنفيذي وورقة عمل المحلل', f3:'لغات: عربي · English · Español · Deutsch',
       dashH:'اللوحة التفاعلية', full:'فتح بملء الشاشة',
       repH:'تقرير المشروع', repEmpty:'التقرير قيد الإعداد', repEmptyP:'سيتوفر هنا للقراءة والتحميل بعد اعتماده.',
       soon:'قريبًا', repFile:'تقرير المشروع (PDF)', repDl:'تحميل التقرير', repOpen:'افتح التقرير في تبويب جديد',
@@ -23,7 +23,7 @@
       ctaContact:'Contact us', back:'All data analytics projects',
       pTitle:'Supply Chain Disruption Recovery',
       pLead:'An analysis of 100,000 supply chain disruption incidents: revenue loss in US dollars and recovery in days. An interactive dashboard with an executive summary and an analyst workbench.',
-      f1:'disruption incidents analysed', f2:'views: executive summary and analyst workbench', f3:'languages: العربية · English · Español',
+      f1:'disruption incidents analysed', f2:'views: executive summary and analyst workbench', f3:'languages: العربية · English · Español · Deutsch',
       dashH:'Interactive dashboard', full:'Open full screen',
       repH:'Project report', repEmpty:'The report is being prepared', repEmptyP:'It will be available here to read and download once approved.',
       soon:'Coming soon', repFile:'Project report (PDF)', repDl:'Download report', repOpen:'Open the report in a new tab',
@@ -37,7 +37,7 @@
       ctaContact:'Contáctanos', back:'Todos los proyectos de análisis de datos',
       pTitle:'Recuperación ante disrupciones de la cadena de suministro',
       pLead:'Un análisis de 100.000 incidentes de disrupción en la cadena de suministro: pérdida de ingresos en dólares y recuperación en días. Un panel interactivo con resumen ejecutivo y mesa de trabajo del analista.',
-      f1:'incidentes de disrupción analizados', f2:'vistas: resumen ejecutivo y mesa del analista', f3:'idiomas: العربية · English · Español',
+      f1:'incidentes de disrupción analizados', f2:'vistas: resumen ejecutivo y mesa del analista', f3:'idiomas: العربية · English · Español · Deutsch',
       dashH:'Panel interactivo', full:'Abrir a pantalla completa',
       repH:'Informe del proyecto', repEmpty:'El informe está en preparación', repEmptyP:'Estará disponible aquí para leer y descargar una vez aprobado.',
       soon:'Próximamente', repFile:'Informe del proyecto (PDF)', repDl:'Descargar informe', repOpen:'Abrir el informe en una pestaña nueva',
@@ -51,7 +51,7 @@
       ctaContact:'Kontakt', back:'Alle Datenanalyse-Projekte',
       pTitle:'Erholung nach Lieferkettenst\u00f6rungen',
       pLead:'Eine Analyse von 100.000 St\u00f6rungsf\u00e4llen in Lieferketten: Umsatzverlust in US-Dollar und Erholung in Tagen. Ein interaktives Dashboard mit Management-Zusammenfassung und Analysten-Arbeitsbereich.',
-      f1:'analysierte St\u00f6rungsf\u00e4lle', f2:'Ansichten: Management-Zusammenfassung und Analysten-Arbeitsbereich', f3:'Sprachen: \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u00b7 English \u00b7 Espa\u00f1ol',
+      f1:'analysierte St\u00f6rungsf\u00e4lle', f2:'Ansichten: Management-Zusammenfassung und Analysten-Arbeitsbereich', f3:'Sprachen: \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u00b7 English \u00b7 Espa\u00f1ol \u00b7 Deutsch',
       dashH:'Interaktives Dashboard', full:'Im Vollbild \u00f6ffnen',
       repH:'Projektbericht', repEmpty:'Der Bericht wird gerade vorbereitet', repEmptyP:'Er steht hier zum Lesen und Herunterladen bereit, sobald er freigegeben ist.',
       soon:'Demn\u00e4chst', repFile:'Projektbericht (PDF)', repDl:'Bericht herunterladen', repOpen:'Bericht in neuem Tab \u00f6ffnen',
@@ -101,7 +101,7 @@
   /* embedded frames (dashboard + report): sync, auto height, in-page navigation */
   var frames = [document.getElementById('dash'), document.getElementById('rep')];
   function sync(){
-    frames.forEach(function(f){ try { f.contentWindow.postMessage({type:'guru-sync', lang: (root.lang === 'de' ? 'en' : root.lang), theme: root.getAttribute('data-theme')}, '*'); } catch(e){} });
+    frames.forEach(function(f){ try { f.contentWindow.postMessage({type:'guru-sync', lang: root.lang, theme: root.getAttribute('data-theme')}, '*'); } catch(e){} });
   }
   function headerOffset(){ var s = document.querySelector('.subnav'); return 68 + (s ? s.offsetHeight : 0) + 12; }
   window.addEventListener('message', function(e){
@@ -131,7 +131,7 @@
   GuruLang.onExternalChange(function(l){ if (l !== root.lang) setLang(l); });
 
   /* load the embedded pages already in the visitor's language and theme (no flash) */
-  function frameLang(){ return root.lang === 'de' ? 'en' : root.lang; }
+  function frameLang(){ return root.lang; }
   function frameSrc(base){ return base + '?lang=' + frameLang() + '&theme=' + root.getAttribute('data-theme'); }
   document.getElementById('dash').src = frameSrc('dashboard.html');
   document.getElementById('rep').src = frameSrc('report.html');
