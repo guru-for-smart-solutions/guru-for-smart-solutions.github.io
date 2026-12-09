@@ -33,7 +33,7 @@
   var stage = d.createElement('div'); stage.className = 'rv-stage';
   stage.appendChild(track); stage.appendChild(bp); stage.appendChild(bn);
   host.appendChild(stage); host.appendChild(dots);
-  host.hidden = false; if (empty) empty.hidden = true;
+  root.classList.add('has-reviews'); host.hidden = false; if (empty) empty.hidden = true;
 
   var cur = 0, timer = null, hover = false, visible = true, touching = false;
   var reduce = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;

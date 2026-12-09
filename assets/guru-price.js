@@ -8,6 +8,7 @@
   'use strict';
 
   var BASE = 'EUR';
+  var DEFAULT = 'EGP'; /* shown to visitors who have not picked a currency */
   var FX_URL = 'https://open.er-api.com/v6/latest/EUR';
   var FX_TTL = 12 * 3600 * 1000;
   var KEY_CUR = 'guru-cur', KEY_FX = 'guru-fx';
@@ -154,7 +155,7 @@
   };
 
   /* ---- state ---- */
-  var cur = BASE, fx = null, fxState = 'idle', pending = null;
+  var cur = DEFAULT, fx = null, fxState = 'idle', pending = null;
   var mjPer = 'm';
   var pop = null, back = null, trigger = null, isOpen = false, openedAt = 0;
 
