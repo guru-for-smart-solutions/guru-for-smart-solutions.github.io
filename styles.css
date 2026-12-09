@@ -1043,3 +1043,13 @@ html:not(.has-reviews) #reviews,html:not(.has-reviews) a[href$="#reviews"],html:
 @media (max-width:600px){.fab-wrap .fab-mail{display:none}.fab-wrap .fab{width:50px;height:50px}.section{padding:40px 0}}
 #payments-sec .pay-section{border:0;background:none;box-shadow:none;overflow:visible}
 #payments-sec .pay-section::before,#payments-sec .pay-section::after{display:none}
+
+/* ---- about us ---- */
+.about-list{list-style:none;margin:0 auto;padding:0;max-width:960px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.about-list li{padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.about-list b{display:block;font-size:1.02rem;margin-bottom:4px}.about-list p{margin:0;color:var(--muted);line-height:1.8}
+.about-team{max-width:760px;margin:30px auto 0;text-align:center}
+.about-team h3{margin:0 0 8px;font-size:clamp(1.15rem,2.4vw,1.5rem)}.about-team p{color:var(--muted);line-height:1.9;margin:0 0 18px}
+@media (max-width:700px){.about-list{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:901px) and (max-width:1100px){.site-header .nav{gap:10px;font-size:.84rem}}
+#about .sec-head{text-align:center;max-width:760px;margin-inline:auto}
