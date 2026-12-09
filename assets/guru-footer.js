@@ -43,7 +43,7 @@
   var foot = d.getElementById('site-footer'); if (!foot) return;
   function apply() {
     var l = d.documentElement.lang; var t = T[l] || T.ar;
-    [].forEach.call(foot.querySelectorAll('[data-ft]'), function (e) { var v = t[e.getAttribute('data-ft')]; if (v != null) e.textContent = v; });
+    [].forEach.call(foot.querySelectorAll('[data-ft]'), function (e) { var v = t[e.getAttribute('data-ft')]; if (v != null) { if (e.getAttribute('data-ft') === 'addr' && v.indexOf(' - ') > -1) { e.textContent = ''; v.split(' - ').forEach(function (p, i, a) { var q = d.createElement('span'); q.className = 'seg'; q.textContent = p + (i < a.length - 1 ? ' -' : ''); e.appendChild(q); e.appendChild(d.createTextNode(' ')); }); } else e.textContent = v; } });
     [].forEach.call(foot.querySelectorAll('[data-ft-aria]'), function (e) { var v = t[e.getAttribute('data-ft-aria')]; if (v != null) e.setAttribute('aria-label', v); });
     [].forEach.call(foot.querySelectorAll('[data-fl]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-fl') === (T[l] ? l : 'ar')); });
   }

@@ -11,6 +11,8 @@
   var DEFAULT = 'EGP'; /* shown to visitors who have not picked a currency */
   var FX_URL = 'https://open.er-api.com/v6/latest/EUR';
   var FX_TTL = 12 * 3600 * 1000;
+  /* Snapshot of the daily rates (9 Dec 2026): used until the live rates arrive or when they cannot be fetched, so visitors never fall back to EUR. */
+  var FALLBACK = { t: 0, upd: 1796774552, rates: { EUR: 1, USD: 1.086148, KWD: 0.339284, AED: 3.988748, EGP: 58.604769 } };
   var KEY_CUR = 'guru-cur', KEY_FX = 'guru-fx';
   var WA = 'https://wa.me/201023290481';
   var CURRENCIES = ['EUR', 'USD', 'KWD', 'AED', 'EGP']; /* the only currencies offered */
@@ -182,7 +184,7 @@
     var c = readCache();
     if (c && !force && Date.now() - c.t < FX_TTL) { fx = c; fxState = 'ok'; return Promise.resolve(); }
     if (pending) return pending;
-    if (!w.fetch || !w.Promise) { fx = c; fxState = c ? 'ok' : 'error'; return Promise.resolve(); }
+    if (!w.fetch || !w.Promise) { fx = c || fx; fxState = fx ? 'ok' : 'error'; return Promise.resolve(); }
     fxState = 'loading'; refreshPanel();
     var ctl = w.AbortController ? new w.AbortController() : null;
     var timer = w.setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
@@ -193,7 +195,7 @@
         fx = { t: Date.now(), upd: j.time_last_update_unix || null, rates: j.rates };
         store(KEY_FX, JSON.stringify(fx)); fxState = 'ok';
       })
-      .catch(function () { if (c) { fx = c; fxState = 'ok'; } else { fxState = 'error'; } })
+      .catch(function () { if (c) { fx = c; fxState = 'ok'; } else { fxState = fx ? 'ok' : 'error'; } })
       .then(function () { w.clearTimeout(timer); pending = null; renderAll(); refreshPanel(); });
     return pending;
   }
@@ -430,7 +432,7 @@
   var saved = load(KEY_CUR);
   if (saved && CURRENCIES.indexOf(saved) !== -1) cur = saved;
   var cached = readCache();
-  if (cached) { fx = cached; fxState = 'ok'; }
+  fx = cached || FALLBACK; fxState = 'ok';
   renderAll();
   if (cur !== BASE && (!cached || Date.now() - cached.t >= FX_TTL)) loadFx(false);
   if (w.MutationObserver) new MutationObserver(function () { if (isOpen) closePanel(false); renderAll(); }).observe(d.documentElement, { attributes: true, attributeFilter: ['lang'] });

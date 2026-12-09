@@ -44,7 +44,7 @@ html[lang="en"] #showcase .sc-card,html[lang="es"] #showcase .sc-card,html[lang=
 #showcase .sc-cta{display:inline-flex;align-items:center;align-self:flex-start;padding:14px 30px;border-radius:14px;background:linear-gradient(135deg,#FFD75E,#F2B705 55%,#C98F00);color:#1a1200;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 8px 24px rgba(242,183,5,.22);margin-top:2px}
 #showcase .sc-vis{position:absolute;left:-20px;top:-35px;width:700px;height:700px;overflow:visible;pointer-events:none}
 #showcase .sc-vin{position:absolute;inset:0}
-#showcase .sc-mj{background-image:url(mr-josef-clean.jpg);background-repeat:no-repeat}
+#showcase .sc-mj{background-image:url(mr-josef-clean.webp);background-repeat:no-repeat}
 #showcase .sc-mjl{background-image:url(labels.png);background-repeat:no-repeat}
 #showcase .sc-mjp{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 9%);mask-image:linear-gradient(to left,transparent 0,#000 9%)}
 #showcase .sc-orb{animation:sc-k-orb 8s linear infinite}
@@ -54,7 +54,7 @@ html[lang="en"] #showcase .sc-card,html[lang="es"] #showcase .sc-card,html[lang=
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
 #showcase .sc-rg{box-sizing:border-box;padding:3px;pointer-events:none;background:conic-gradient(from var(--a),transparent 0%,transparent 50%,rgba(255,224,138,.35) 68%,#FFE08A 82%,#FFFFFF 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:sc-k-ra 3.2s linear infinite}
 @keyframes sc-k-ra{to{--a:360deg}}
-#showcase .sc-sh{background-image:linear-gradient(100deg,#000 34%,#FFF 50%,#000 66%),url(mr-josef-clean.jpg);background-repeat:no-repeat;background-blend-mode:multiply;filter:brightness(2.3) contrast(1.6) saturate(1.3);mix-blend-mode:screen;-webkit-mask-image:url(namemask.png);mask-image:url(namemask.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;animation:sc-k-shm 2.6s linear infinite}
+#showcase .sc-sh{background-image:linear-gradient(100deg,#000 34%,#FFF 50%,#000 66%),url(mr-josef-clean.webp);background-repeat:no-repeat;background-blend-mode:multiply;filter:brightness(2.3) contrast(1.6) saturate(1.3);mix-blend-mode:screen;-webkit-mask-image:url(namemask.png);mask-image:url(namemask.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;animation:sc-k-shm 2.6s linear infinite}
 #showcase .sc-spot{position:absolute;left:30px;top:60px;width:620px;height:560px;background:radial-gradient(closest-side,rgba(242,183,5,.20),rgba(56,86,200,.12) 55%,transparent)}
 #showcase .sc-iso{position:absolute;left:362px;top:342px;width:0;height:0;transform-style:preserve-3d;transform:scale(1.1) rotateX(60deg) rotateZ(30deg)}
 #showcase .sc-cb,#showcase .sc-cb i,#showcase .sc-bb,#showcase .sc-fl{position:absolute;display:block;transform-style:preserve-3d;font-style:normal}

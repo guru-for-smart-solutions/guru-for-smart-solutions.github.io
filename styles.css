@@ -1064,3 +1064,21 @@ html:not(.has-reviews) #reviews,html:not(.has-reviews) a[href$="#reviews"],html:
   .mj-folds .mj-sec .wrap{display:flex;flex-direction:column}
   .mj-folds .mj-sec .wrap>header{order:0}.mj-folds .mj-sec .wrap>.mj-fold{order:1}
 }
+
+/* ---- mobile review: speed, touch targets, legibility ---- */
+.sf-addr .seg{display:inline-block}
+@media (max-width:900px){
+  .site-header,.site-header.is-scrolled,.subnav{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
+}
+@media (max-width:700px){
+  .site-footer .sf-col li a,.site-footer .sf-col a.sf-val{display:inline-flex;align-items:center;min-height:40px}
+  .site-footer .sf-chip{min-height:42px}
+  .gp-pol,.sc-pol,.pol-link,.gp-credit a{display:inline-block;padding-block:10px}
+  [data-gp-per]{min-height:40px}
+  #showcase .sc-seg button{min-height:38px}
+  #showcase .sc-dk{min-height:40px}
+  .mj-more,summary{min-height:44px}
+  details>summary{display:flex;align-items:center}
+  .svc-txt small{font-size:.78rem}
+  .tag,.sf-tag,.free-kick,.case-label .cl,.sf-brand small,.brand-text small,[data-gp-per] em{font-size:12px}
+}

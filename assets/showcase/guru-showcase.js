@@ -280,7 +280,7 @@
     if (w.GURU_SHOWCASE_VIS) { fillVis(cur); return; }
     if (visLoading) return; visLoading = true;
     var sc = d.createElement('script'); sc.async = true; sc.src = 'assets/showcase/guru-showcase-vis.js?v=4';
-    sc.onload = function () { fillVis(cur); w.setTimeout(function () { fillVis((cur + 1) % N); }, 900); };
+    sc.onload = function () { fillVis(cur); var sd = w.navigator && w.navigator.connection && w.navigator.connection.saveData; if (!sd) w.setTimeout(function () { fillVis((cur + 1) % N); }, w.innerWidth <= 940 ? 7000 : 900); };
     sc.onerror = function () { visLoading = false; };
     d.head.appendChild(sc);
   }
